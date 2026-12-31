@@ -1,0 +1,17 @@
+{
+  "name": "villabigotes",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ciudad de gatos para Android: sin dinero real, sin anuncios y sin conexión",
+  "scripts": {
+    "sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/core": "^9.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1"
+  }
+}

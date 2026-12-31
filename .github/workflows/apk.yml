@@ -1,0 +1,60 @@
+name: Generar APK
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "arte/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apk
+  cancel-in-progress: false
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      APP_BUILD: ${{ github.run_number }}
+      APP_VERSION: 0.1.${{ github.run_number }}
+      FIRMA: ${{ secrets.FIRMA }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      # El secreto FIRMA es "contraseña:clave en base64". Sin él se compila, pero no se publica.
+      - name: Preparar la clave de firma
+        if: env.FIRMA != ''
+        run: |
+          PASS="${FIRMA%%:*}"
+          echo "::add-mask::$PASS"
+          printf '%s' "${FIRMA#*:}" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/clave.p12"
+          echo "KEYSTORE_FILE=$RUNNER_TEMP/clave.p12" >> "$GITHUB_ENV"
+          echo "KEYSTORE_PASS=$PASS" >> "$GITHUB_ENV"
+      - run: npm ci
+      - run: npx cap sync android
+      - name: Compilar
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+      - name: Avisar si falta la firma
+        if: env.FIRMA == ''
+        run: echo "::warning::Compila bien, pero falta el secreto FIRMA y no se publica ninguna APK"
+      - name: Publicar la versión
+        if: env.FIRMA != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk villabigotes.apk
+          # Las novedades son el mensaje del commit, sin las líneas técnicas del final
+          git log -1 --pretty=%B | sed -E '/^(Co-Authored-By|Claude-Session|Signed-off-by):/Id; 1s/ \(#[0-9]+\)$//' > notas.txt
+          gh release create "v$APP_VERSION" villabigotes.apk --title "Villabigotes $APP_VERSION" --notes-file notas.txt --target "$GITHUB_SHA"

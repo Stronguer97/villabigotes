@@ -1,0 +1,9 @@
+{
+  "appId": "com.stronguer97.villabigotes",
+  "appName": "Villabigotes",
+  "webDir": "www",
+  "backgroundColor": "#0a0820",
+  "plugins": {
+    "SystemBars": { "insetsHandling": "native", "style": "DARK" }
+  }
+}
