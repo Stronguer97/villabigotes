@@ -5,8 +5,8 @@ const MIN=60,H=3600;
 const EDIF={
  muelle:{n:'Muelle',fijo:1,d:'De aquí sale el pescado. El pescado no opina.',da:'pez',cant:[2,4,9],cada:12,c:[[0,0,0],[350,25,0],[7500,400,80]],t:[0,8*MIN,2*H]},
  ayto:{n:'Ayuntamiento',d:'Pone multas pequeñas. Marca hasta qué nivel llegan los demás y cuántas obras caben a la vez.',da:'big',cant:[6,12,24],cada:30,c:[[40,0,0],[700,40,0],[16000,700,150]],t:[10,15*MIN,5*H]},
- rasca:{n:'Maderas Rasca',d:'Madera de primera. Arañada, de segunda.',da:'mad',cant:[1,2,5],cada:20,c:[[50,0,0],[400,30,0],[9000,400,80]],t:[30,10*MIN,3*H]},
- atunes:{n:'Atunes Paco',d:'Aquí nadie ha visto a Paco. Las latas salen igual.',da:'lata',cant:[1,2,5],pide:[['pez',[2,4,9]]],cada:40,c:[[120,12,0],[1200,70,0],[20000,800,200]],t:[2*MIN,40*MIN,8*H]},
+ rasca:{n:'Maderas Rasca',d:'Madera de primera. Arañada, de segunda.',da:'mad',cant:[1,2,9],cada:20,c:[[50,0,0],[400,30,0],[9000,400,80]],t:[30,10*MIN,3*H]},
+ atunes:{n:'Atunes Paco',d:'Aquí nadie ha visto a Paco. Las latas salen igual.',da:'lata',cant:[1,2,10],pide:[['pez',[2,4,9]]],cada:40,c:[[120,12,0],[1200,70,0],[20000,800,200]],t:[2*MIN,40*MIN,8*H]},
  bar:{n:'Bar Paco',d:'Paco ha ido a por cambio. Se sirve igual.',da:'big',cant:[24,52,140],pide:[['lata',[1,2,5]]],cada:45,c:[[200,20,0],[900,60,0],[14000,600,150]],t:[3*MIN,20*MIN,4*H]},
  casa:{n:'Casa de vecinos',varias:1,d:'Pagan el alquiler cada minuto. Se quejan cada medio.',da:'big',cant:[8,15,28],cada:60,c:[[150,12,0],[900,60,0],[6000,350,50]],t:[MIN,30*MIN,3*H]}
 };
@@ -17,8 +17,8 @@ Object.assign(EDIF,{
  puente:{n:'Puente',calle:1,fijo:1,suelta:1,d:'Une las dos orillas. Cobra peaje a quien va y también a quien duda.',da:'big',cant:[90,220,600],cada:60,c:[[30000,600,200],[160000,2500,0,{caja:120,ovi:150}],[700000,8000,0,{caja:600,neon:250}]],t:[H,3*H,7*H]},
  leche:{n:'Lechería La Nata',calle:1,d:'Llega en barco de madrugada. Nadie pregunta de qué animal.',da:'lec',cant:[2,4,8],cada:24,c:[[25000,300,100],[90000,900,300],[420000,3500,900,{ovi:300}]],t:[10*MIN,H,4*H]},
  hilos:{n:'Hilaturas Enredo',calle:1,d:'Entra lana. Lo que sale no tiene principio.',da:'ovi',cant:[1,3,7],cada:26,c:[[35000,500,120],[110000,1200,300],[480000,4000,900,{caja:200}]],t:[15*MIN,80*MIN,5*H]},
- cajas:{n:'Cajas Cartón',calle:1,d:'Fabrica cajas. La mitad sale con gato dentro.',da:'caja',cant:[1,3,7],pide:[['mad',[4,10,22]]],cada:32,c:[[50000,800,150],[140000,1800,400],[560000,6000,1000,{neon:120}]],t:[20*MIN,90*MIN,5*H]},
- neon:{n:'Neón S. A.',calle:1,d:'Luz de colores. Los de dentro llevan gafas de sol a medianoche.',da:'neon',cant:[1,2,5],pide:[['lata',[2,4,9]]],cada:38,c:[[90000,1000,300,{caja:40}],[240000,2200,600,{caja:150}],[900000,7000,1500,{caja:500,lec:500}]],t:[30*MIN,2*H,6*H]},
+ cajas:{n:'Cajas Cartón',calle:1,d:'Fabrica cajas. La mitad sale con gato dentro.',da:'caja',cant:[1,3,7],pide:[['mad',[3,7,12]]],cada:32,c:[[50000,800,150],[140000,1800,400],[560000,6000,1000,{neon:120}]],t:[20*MIN,90*MIN,5*H]},
+ neon:{n:'Neón S. A.',calle:1,d:'Luz de colores. Los de dentro llevan gafas de sol a medianoche.',da:'neon',cant:[1,2,5],pide:[['lata',[2,3,5]]],cada:38,c:[[90000,1000,300,{caja:40}],[240000,2200,600,{caja:150}],[900000,7000,1500,{caja:500,lec:500}]],t:[30*MIN,2*H,6*H]},
  cine:{n:'Cine Morro',calle:1,d:'Se estrenan siestas. Algunas, en versión original.',da:'big',cant:[520,1250,3400],pide:[['neon',[1,2,4]]],cada:48,c:[[120000,1200,0,{caja:60,neon:30}],[320000,2600,0,{caja:220,neon:120}],[1200000,8000,0,{caja:700,neon:400}]],t:[40*MIN,2.5*H,7*H]},
  hotel:{n:'Hotel Siesta',calle:1,d:'Estancias de catorce horas. Desayuno incluido, si alguien se levanta.',da:'big',cant:[900,2300,6400],pide:[['lec',[3,7,15]],['ovi',[1,3,6]]],cada:55,c:[[200000,2000,0,{caja:100,ovi:100}],[480000,3500,0,{caja:300,ovi:300}],[1800000,10000,0,{neon:500,ovi:900}]],t:[H,3*H,8*H]}
 });

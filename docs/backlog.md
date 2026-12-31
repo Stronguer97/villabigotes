@@ -32,12 +32,11 @@
 5. **La calle viva.** Hecha: carretillas de reparto, 8 gatos de tejado, 12 inquilinos de cajas, un juguete por edificio, 10 secretos y el álbum.
 6. **Fiestas y grandes obras.** Hecha: 7 fiestas de jueves a domingo que se van turnando, con adorno y prenda propios (la de fin de año, del 27 de diciembre al 6 de enero), y 4 grandes obras de 3 fases que mejoran toda la ciudad.
 7. **Entrar en los edificios.** Hecha: 12 habitaciones que cambian con cada nivel, con los vecinos en su puesto, clientes, objetos que se tocan y unos ojos que espían.
-8. **Parque de atracciones,** como barrio propio.
+8. **Parque de atracciones.** Hecha: La Voltereta, una isla con 9 atracciones a las que subirse, entradas y algodón de azúcar, 2 vecinos (Tornillo y Madame Ayer), 5 pistas más de Paco, 15 encargos y fuegos artificiales al final.
 9. **Dibujar tus propias calles.**
 
 ## Más adelante
 
-- Parque de atracciones como barrio propio.
 - Dibujar tus propias calles.
 
 ## Descartado
