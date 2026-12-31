@@ -1,39 +1,72 @@
 # Villabigotes: etapas e ideas
 
-**Estado: sin empezar.** Gabriel está puliendo el casino y elegirá después qué juego va primero.
+**Estado: etapa 2 en marcha.** Gabriel dijo que se empezara a programar el 31-12-2026.
+
+## Decidido con Gabriel (31-12-2026)
+
+- Es la misma ciudad del Casino Sinblanca. El casino se ve por fuera y no se apuesta.
+- **Vista en diagonal**, como el prototipo y Los Simpson: Springfield.
+- Siempre de noche. El amanecer es el premio al completar la calle.
+- El gato del jugador es alcalde por accidente: firmó creyendo que era la cuenta del bar.
+- Los trabajadores son vecinos con nombre y manías. Nunca obreros sin nombre.
+- Empieza con 3 recursos (pescado, madera y latas). Llegará a una docena.
+- Las esperas van de segundos a 8 horas como mucho. Almacén sin límite y nada que se pierda por no entrar.
+- Las obras se aceleran echando una pata o mandando a un vecino. Nunca pagando.
+- Las calles vienen hechas. Los adornos dan encanto y nunca son obligatorios.
+- Al tocar un edificio, la cámara se acerca y sube su ficha. El parte de anoche es un periódico: *El Bigote*.
+- Cada versión se publica sin consultar y llega con el botón Actualizar.
+- Gabriel ha jugado a Los Simpson: Springfield y a SimCity de móvil. Lo quiere completo y extenso, basado en los mejores del género.
 
 ## La idea
 
-- **Bucle:** mandas tareas a los gatos, recoges bigotes, construyes o mejoras un edificio, llega un vecino nuevo con más tareas.
-- **Idea de ambiente:** el barrio empieza a oscuras y cada mejora enciende más luces.
-- **Producción sin cintas:** los edificios se ayudan entre sí. El puerto da pescado, Atunes Paco hace latas y el Bar Paco las usa.
-- **Prototipo:** `docs/prototipo/index.html`. Sirve para el bucle, la flecha que guía y el ambiente. No copiar sus gatos, su letra ni su paleta, que no siguen la guía, ni a Paco, que ahí sale hablando.
-- **Lo aprendido:** el jugador no debe adivinar qué tocar. En un prototipo anterior, de fábrica con cintas, costó entender cómo funcionaba y se quedó en minijuego.
+- **Bucle:** produces, construyes o mejoras, se encienden más luces, llega un vecino nuevo con más encargos.
+- **Producción sin cintas:** el muelle da pescado, Atunes Paco hace latas y el Bar Paco las convierte en bigotes.
+- **Lo aprendido:** el jugador no debe adivinar qué tocar. Una flecha señala siempre el siguiente paso.
 
-## Etapas (propuesta, sin aprobar)
+## Etapas
 
-1. **Preguntas y pantallas.** Hacer todas las preguntas juntas y enseñar imágenes de 2 o 3 pantallas antes de programar.
-2. **Primera versión:** una calle, 6 edificios con 3 niveles, 4 gatos, 15 misiones con diálogos y la APK con su botón Actualizar.
-3. **Segunda calle**, con sus edificios, sus vecinos y su historia. A partir de ahí, crece por calles.
+1. **Preguntas y pantallas.** Hecha.
+2. **Primera versión: una calle.** 6 edificios con 3 niveles y casas repetibles, 3 recursos, 4 vecinos con manías, 15 encargos con diálogos, mirones, *El Bigote*, primeras pistas de Paco, adornos, telefonillos, amanecer y la APK con su botón Actualizar.
+3. **Segunda calle** (propuesta), con sus edificios, vecinos, recursos e historia. A partir de ahí crece por calles.
 
 No se empieza una etapa sin cerrar la anterior.
 
-## Por decidir con Gabriel
+## Más adelante
 
-- ¿Es Villabigotes la ciudad donde está el Casino Sinblanca?
-- ¿Vista isométrica, como el prototipo, o la del mapa del casino?
-- ¿Cuánto duran las esperas en el juego real?
+**Pronto**
 
-## Ideas
+- Más recursos y edificios de producción.
+- Vecinos que se llevan bien o mal según dónde coloques cada edificio.
+- Perito Pulgas, el inspector que siempre encuentra una pega.
+- Buzón de quejas: una carta absurda al día y consecuencias al siguiente.
+- Ponerle nombre a los edificios y que salga en el rótulo.
+- Avisos del móvil al acabar una obra larga, que se puedan quitar.
+- El reloj tramposo: si adelantas la hora, funciona, pero un vecino lo comenta.
+- Copia de seguridad de la partida.
 
-Las nuevas se apuntan aquí.
+**Después**
 
-### De Gabriel (31-12-2026)
+- Reparto a la vista: el pescado va en carretilla del muelle a la fábrica y de allí al bar.
+- Vida en los tejados.
+- Cajas por la calle con alguien dentro.
+- Un juguete de cinco segundos en cada edificio, nunca obligatorio.
+- Álbum de la ciudad.
+- Fiestas que vuelven: nada es "ahora o nunca".
+- Grandes obras absurdas.
+- Más secretos sin anunciar.
 
-Pendientes de ordenar en primera versión, más adelante o descartadas.
+**A lo grande**
 
-- El típico juego de móvil de construir tu ciudad, basado en los mejores del género: muy completo, extenso y con muchas funciones.
-- Edificios de producción y varios recursos.
-- Trabajadores.
-- Las cosas tardan un tiempo en construirse.
-- Menciona como referencia los juegos de pueblo, de ciudad y de parque de atracciones.
+- Parque de atracciones como barrio propio.
+- Dibujar tus propias calles.
+- Entrar en los edificios y ver a los vecinos trabajar.
+
+## Descartado
+
+- Huertos y animales: son de Campo Miau.
+- Pagar para acelerar, almacén con límite y eventos que se pierden.
+- Obreros sin nombre.
+
+## Ideas nuevas
+
+Las que vaya contando Gabriel se apuntan aquí hasta ordenarlas.
