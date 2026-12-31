@@ -6,6 +6,6 @@ const s=http.createServer((q,a)=>{const f=path.join(raiz,decodeURIComponent(q.ur
  await p.goto(`http://127.0.0.1:${s.address().port}/arte/generar.html`);
  const r=await p.evaluate(async()=>{const d=await import('./dibuja.js');return{f:d.suelo(),h:d.hojas()}});
  const img=path.join(raiz,'www/img');fs.mkdirSync(img,{recursive:true});const g=(n,u)=>fs.writeFileSync(path.join(img,n),Buffer.from(u.split(',')[1],'base64'));
- g('suelo.webp',r.f.img);r.h.img.forEach((u,i)=>g(`piezas${i}.webp`,u));
+ for(const f of fs.readdirSync(img))fs.unlinkSync(path.join(img,f));r.f.img.forEach((u,i)=>g(`suelo${i}.webp`,u));r.h.img.forEach((u,i)=>g(`piezas${i}.webp`,u));
  fs.writeFileSync(path.join(raiz,'www/piezas.js'),`/* Generado por arte/generar.js: no se toca a mano. */\nwindow.PIEZAS=${JSON.stringify({hojas:r.h.img.length,suelo:{o:r.f.o,w:r.f.w,h:r.f.h},p:r.h.M})};\n`);
  console.log(fs.readdirSync(img).map(n=>n+' '+(fs.statSync(path.join(img,n)).size>>10)+' KB').join(', '));await b.close();s.close()});

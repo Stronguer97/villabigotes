@@ -67,3 +67,7 @@ dialog{background:#1c1244;color:#efe8ff;border:4px solid #ffd23f;outline:4px sol
 .recorte{margin:0 5px;padding:12px 14px 13px;background:#fff4dc;color:#2a1838;box-shadow:0 0 0 4px #080a1c;transform:rotate(-.6deg)}.recorte h3{font:400 27px/1 var(--pix);color:#b81c46;margin:0 0 6px}.recorte p{margin:0;font-size:15px;line-height:1.4}.recorte>b{display:block;margin-top:8px;text-align:right;font:400 21px/1 var(--pix)}
 .it.corta{min-height:52px}.it.corta b{margin:0}
 #juego.con #cartel{top:17%}
+/* Dos calles */
+.mini .mar{font-size:16px;padding:0 5px 2px;gap:2px}.mini .mar .ic{width:17px;height:17px}.mini .mar b+span{margin-left:3px}#hud>#alm{pointer-events:auto}#bIr{position:absolute;right:calc(12px + max(0px,(100vw - 584px)/2));top:calc(134px + var(--st))}#juego.con #bIr{visibility:hidden}
+.alma{display:grid;grid-template-columns:1fr 1fr;gap:12px}.alma .hue{display:flex;gap:10px;align-items:center;font-size:13px;color:#b8a8f0}.alma b{display:block;font:400 25px/1 var(--pix);color:#fff}
+.pistas{flex-wrap:wrap}.pistas>*{flex:1 0 calc(20% - 8px)}.prod{flex-wrap:wrap}.prod>div{min-width:84px}
