@@ -1,6 +1,6 @@
 # Villabigotes: etapas e ideas
 
-**Estado: etapa 2 en marcha.** Gabriel dijo que se empezara a programar el 31-12-2026.
+**Estado: etapa 2 hecha: la primera versión está publicada.** Toca que Gabriel la pruebe y diga qué cambiar.
 
 ## Decidido con Gabriel (31-12-2026)
 

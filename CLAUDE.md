@@ -27,3 +27,12 @@ Levantas una ciudad de gatos, edificio a edificio y calle a calle. Del género d
 - Pregunta todo junto al principio. Con el visto bueno a una etapa, avanza sin parar a preguntar en cada paso.
 - Una etapa cada vez. Si pide algo de otra etapa, apúntalo en el backlog y recuérdaselo.
 - De la técnica del casino (Capacitor, PixiJS, APK con GitHub Actions y botón Actualizar) se puede copiar lo que sirva: su repositorio es público.
+
+## Cómo está hecho
+
+- `www/` es el juego entero, sin compilar. `datos.js`: edificios, precios, vecinos, encargos y textos. `ciudad.js`: las reglas, sin dibujar nada y con la hora como dato, así que se prueban solas. `mapa.js`: la calle en PixiJS. `juego.js`: pantallas, guía y ajustes. `bigote.js`: el periódico. `novedades.js`: el botón Actualizar.
+- `gatos.js`, `pixel.js`, `dibujos.js`, las letras y parte del sonido vienen del casino.
+- `arte/dibuja.js` monta edificios y adornos en 3D y `node arte/generar.js` los fotografía en `www/img` y `www/piezas.js` (antes: `npm i --prefix arte three`). `arte/icono.py` hace el icono. No se retocan las imágenes a mano.
+- Cada cambio en `main` compila, firma y publica una versión. El mensaje del commit sale como novedades en la app: escríbelo para quien juega.
+- Gabriel aprobó el 31-12-2026 publicar cada versión sin consultar.
+- Al salir de la app, la primera hora se produce a pleno ritmo y después a la quinta parte. Nada se para ni se pierde.

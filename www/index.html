@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es" data-v="entrada"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Villabigotes</title>
+<link href="villa.css" rel="stylesheet">
+</head><body>
+<div id="lienzo" aria-hidden="true"></div>
+<section id="juego" aria-label="La calle" inert>
+<header id="hud"><div class="mar big" data-r="big"><b id="nBig">0</b> bigotes</div><div class="mar"><span data-r="pez"></span><b id="nPez">0</b><span data-r="mad"></span><b id="nMad">0</b><span data-r="lata"></span><b id="nLata">0</b></div></header>
+<div id="barra"><button id="enc"></button><button id="bAj" class="px chico" aria-label="Ajustes"></button></div>
+<div id="globos" role="status"></div>
+<nav id="pie"><button id="bCon" class="px oro">Construir</button><button id="bVec" class="px">Vecinos</button><button id="bPar" class="px">El Bigote</button></nav>
+<section id="hoja" class="panel" hidden></section>
+<section id="poner" hidden><p id="pTx" role="status"></p><div class="fila"><button id="pNo" class="px">Cancelar</button><button id="pGi" class="px">Girar</button><button id="pSi" class="px oro">Poner aquí</button></div></section>
+<div id="cartel" role="status" aria-hidden="true"><b></b><span></span></div>
+</section>
+<button id="charla" class="panel" hidden></button>
+<section id="quien" class="tapa" hidden></section>
+<section id="parte" class="tapa" hidden></section>
+<section id="entrada" aria-label="Entrada"><h1><span>Villa</span><span>bigotes</span></h1><button id="eSnd" class="px chico" aria-label="Sonido"></button>
+<div id="puerta"><p id="eCarga" role="status">Encendiendo farolas…</p><button id="eIn" class="px oro" disabled>Entrar</button><div class="fila"><button id="eNew" class="px">Novedades</button><button id="eUp" class="px" hidden><i></i><span role="status">Buscando…</span></button></div></div></section>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<script>let T=null</script>
+<script src="pixi.min.js"></script><script src="pixel.js"></script><script src="gatos.js"></script><script src="dibujos.js"></script><script src="iconos.js"></script>
+<script src="piezas.js"></script><script src="datos.js"></script><script src="ciudad.js"></script><script src="sonido.js"></script><script src="musica.js"></script>
+<script src="mapa.js"></script><script src="bigote.js"></script><script src="juego.js"></script><script src="novedades.js"></script>
+</body></html>
