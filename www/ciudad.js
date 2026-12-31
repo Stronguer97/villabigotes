@@ -6,7 +6,7 @@ let S=null;
 const on=(e,f)=>(oye[e]??=[]).push(f),di=(e,...a)=>(oye[e]||[]).forEach(f=>f(...a));
 const lee=()=>{try{return JSON.parse(localStorage.getItem(CLAVE))}catch{return null}},guarda=()=>{try{localStorage.setItem(CLAVE,JSON.stringify(S))}catch{}};
 const nueva=t=>({v:1,ini:t,gato:null,r:{...Object.fromEntries(Object.keys(D.RES).map(k=>[k,0])),big:60,mad:6},ed:[{id:1,t:'muelle',x:3,z:12,g:0,l:1,t0:t,listo:4}],sig:2,ad:[],man:[0,1],vec:{levi:{en:0}},enc:0,dicho:false,manias:{},pista:null,pistas:0,proxPista:0,
- est:{rec:{},pata:0,ronda:0,timbre:0,casas:0,sueltos:0},suelto:null,parte:[],diario:{},visto:t,alba:0,aj:{son:1,mus:.4,vib:1},version:0,parejas:{},per:{aqui:0,t:0},carta:null,cartas:[],cartaDia:0,eco:null,regalo:{},tej:{},inq:{},sec:{},jug:{},cajas:[],cajaT:0});
+ est:{rec:{},pata:0,ronda:0,timbre:0,casas:0,sueltos:0},suelto:null,parte:[],diario:{},visto:t,alba:0,aj:{son:1,mus:.4,vib:1},version:0,parejas:{},per:{aqui:0,t:0},carta:null,cartas:[],cartaDia:0,eco:null,regalo:{},tej:{},inq:{},sec:{},jug:{},cajas:[],cajaT:0,fi:{},ropa:{},gr:{}});
 function carga(t){const q=lee();S=nueva(t);if(q&&q.v===1){const b=S;S={...b,...q,r:{...b.r,...q.r},est:{...b.est,...q.est},aj:{...b.aj,...q.aj}}}if(S.suelto&&S.enc<D.ENC.length){S.suelto=null;S.dicho=false}abrePuente(t);if(S.gato&&!actual()&&!S.suelto)otroSuelto();api.S=S;return!!q}
 /* Al amanecer la primera calle aparece el puente roto, y con él la segunda */
 function abrePuente(t){if(S.alba&&!de('puente'))S.ed.push({id:S.sig++,t:'puente',x:6,z:13,g:0,l:0,t0:t,listo:0});if(lv('puente'))for(const i of[4,5])if(!S.man.includes(i))S.man.push(i)}
@@ -14,9 +14,9 @@ const ed=id=>S.ed.find(e=>e.id===id),de=t=>S.ed.find(e=>e.t===t),lv=t=>de(t)?.l|
 const nVec=()=>Object.keys(S.vec),enEd=e=>nVec().filter(v=>S.vec[v].en===e.id);
 const plazas=e=>e.l>=3?2:1;
 // Ritmo de un edificio con quien trabaja en él: cada vecino suma lo que pasa de uno
-const ritmo=(e,obra)=>Math.max(.4,enEd(e).reduce((s,v)=>s+D.VEC[v].m[obra?'obra':e.t][0]-1,1)+(obra?0:api.barrio(e)+api.parejas(e).reduce((s,p)=>s+p[1],0)));
+const ritmo=(e,obra)=>Math.max(.4,enEd(e).reduce((s,v)=>s+D.VEC[v].m[obra?'obra':e.t][0]-1,1)+(obra?.1*api.gran('rascador'):.05*api.gran('faro')+api.barrio(e)+api.parejas(e).reduce((s,p)=>s+p[1],0)));
 const nom=e=>e.nom||E(e).n;
-const encanto=()=>S.ad.reduce((s,a)=>s+D.ADORNO[a.t].e,0),extra=()=>1+Math.min(.5,encanto()/200);
+const encanto=()=>S.ad.reduce((s,a)=>s+D.ADORNO[a.t].e,0),extra=()=>1+Math.min(.5,encanto()/200)+.05*api.gran('ovillo');
 const zona=o=>o.z>=13?1:0,luz=()=>S.ed.reduce((s,e)=>s+e.l,0),luzDe=k=>S.ed.reduce((s,e)=>s+(calleDe(e)===k?e.l:0),0),calleDe=e=>e.t==='muelle'?0:e.t==='puente'?1:zona(e);
 const cuadrillas=()=>Math.max(1,lv('ayto'))+(lv('puente')?1:0),obras=()=>S.ed.filter(e=>e.obra);
 /* Producción. t0 es el arranque de la tanda en curso; si faltan materiales, la tanda espera sin perder nada */
@@ -29,7 +29,7 @@ const quedaObra=e=>e.obra?e.obra.q/ritmo(e,1):0;
 function avanza(e,t){const o=e.obra,f=ritmo(e,1),fin=o.t+o.q/f;if(t>=fin){produce(e,fin);acaba(e,fin);return}if(t>o.t){o.q-=(t-o.t)*f;o.t=t}else if(t<o.t-1000)o.t=t}
 function acaba(e,t){delete e.obra;e.l++;e.t0=t;e.dentro=0;e.listo??=0;if(e.t==='casa'&&e.l===1)S.est.casas++;if(e.t==='puente'&&e.l===1){abrePuente(t);di('manzana',4)}for(const v of enEd(e))mania(v,'obra');apunta('obra',`${e.id}:${e.l}`);if(enEd(e).length>plazas(e))for(const v of enEd(e).slice(plazas(e)))S.vec[v].en=0;di('acaba',e);encargo()}
 /* Sin nadie mirando: la primera hora, a pleno ritmo; después, a la quinta parte. Nada se para ni se pierde, y las obras van igual */
-function ausencia(t){const x=t-S.visto-D.H*1000;if(x>0)for(const e of S.ed)e.t0+=x*.8}
+function ausencia(t){const x=t-S.visto-D.H*1000;if(x>0)for(const e of S.ed)e.t0+=x*[.8,.74,.67,.58][api.gran('luna')]}
 function tic(t){for(const e of[...S.ed]){if(e.obra)avanza(e,t);produce(e,t)}
  if(S.proxPista&&actual()?.g.k==='pista'&&S.dicho)S.proxPista=Math.min(S.proxPista,t);if(!S.pista&&S.pistas<(lv('puente')?10:5)&&de('bar')?.l&&S.proxPista&&t>=S.proxPista)di('pista');
  api.barrioTic(t);api.cajasTic(t);S.visto=t}
@@ -55,8 +55,8 @@ function manda(v,id,ahora){for(const e of S.ed)if(e.id===S.vec[v].en||e.id===id)
  if(e){const ya=enEd(e).filter(q=>q!==v);while(ya.length>=(e.l?plazas(e):1))S.vec[ya.shift()].en=0}S.vec[v].en=id||0;
  for(const[q,f]of[[viejo,a],[e,b]])if(q?.l&&!(E(q).pide&&!q.dentro))q.t0=ahora-f*E(q).cada*1000/(q.obra?1:ritmo(q));
  if(e)mania(v,e.obra?'obra':e.t);guarda();di('vecinos');encargo()}
-function adorna(t,x,z,g){const a=D.ADORNO[t],gratis=S.regalo[t]>0;if(!gratis&&S.r.big<a.c||!libre(t,x,z))return null;if(gratis)S.regalo[t]--;else cobra({big:a.c});const o={t,x,z,g:g?1:0};S.ad.push(o);guarda();di('adorno',o);encargo();return o}
-const quita=o=>{S.ad.splice(S.ad.indexOf(o),1);S.r.big+=D.ADORNO[o.t].c;guarda();di('recursos')};
+function adorna(t,x,z,g){const a=D.ADORNO[t],gratis=S.regalo[t]>0;if(!gratis&&(a.fi||S.r.big<a.c)||!libre(t,x,z))return null;if(gratis)S.regalo[t]--;else cobra({big:a.c});const o={t,x,z,g:g?1:0};S.ad.push(o);guarda();di('adorno',o);encargo();return o}
+const quita=o=>{S.ad.splice(S.ad.indexOf(o),1);if(D.ADORNO[o.t].fi)S.regalo[o.t]=(S.regalo[o.t]||0)+1;S.r.big+=D.ADORNO[o.t].c;guarda();di('recursos')};
 const mueve=(o,x,z,g)=>{if(!libre(o.t,x,z,o))return false;o.x=x;o.z=z;o.g=g?1:0;guarda();return true};
 function abre(i){const m=D.MANZANA[i];if(S.man.includes(i)||S.r.big<m.c)return false;cobra({big:m.c});S.man.push(i);guarda();di('manzana',i);return true}
 /* Encargos */
@@ -74,5 +74,5 @@ function entrega(){const s=S.suelto;if(!s||S.r[s.r]<s.n)return null;S.r[s.r]-=s.
 const dicho=()=>{S.dicho=true;guarda();encargo()};
 function encuentra(ahora){const p=D.PISTA[S.pistas];S.pista=null;S.pistas++;S.proxPista=ahora+[0,1,3,8,20,2,4,8,16,24][Math.min(9,S.pistas)]*D.H*1000;apunta('paco',S.pistas);guarda();encargo();return p}
 const timbre=()=>{S.est.timbre++;guarda();encargo()};
-const api={barrio:()=>0,parejas:()=>[],barrioTic(){},cajasTic(){},S,on,di,D,carga,guarda,nueva,ed,de,lv,E,enEd,plazas,ritmo,encanto,extra,luz,cuadrillas,obras,quedaObra,ausencia,tic,precio,puede,falta,porque,libre,lado,abierta,construye,mejora,pata,recoge,manda,adorna,quita,mueve,abre,encargo,actual,avance,hecho,cobraEnc,entrega,dicho,encuentra,timbre,mania,casas,nom,luzDe,zona,calleDe,VALE,CLAVE};
+const api={barrio:()=>0,parejas:()=>[],barrioTic(){},cajasTic(){},gran:()=>0,S,on,di,D,carga,guarda,nueva,ed,de,lv,E,enEd,plazas,ritmo,encanto,extra,luz,cuadrillas,obras,quedaObra,ausencia,tic,precio,puede,falta,porque,libre,lado,abierta,construye,mejora,pata,recoge,manda,adorna,quita,mueve,abre,encargo,actual,avance,hecho,cobraEnc,entrega,dicho,encuentra,timbre,mania,casas,nom,luzDe,zona,calleDe,VALE,CLAVE};
 return api})();

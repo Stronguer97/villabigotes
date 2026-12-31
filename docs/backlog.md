@@ -30,7 +30,7 @@
 3. **Vida de barrio.** Hecha: edificios que se llevan bien o mal, parejas de vecinos, rótulos propios, Perito Pulgas, buzón de quejas, reloj tramposo, avisos del móvil y copia de seguridad.
 4. **Segunda calle.** Hecha: la Otra Orilla, con el puente roto, 6 edificios, 4 recursos, 4 vecinos (Fermín, Nobara, Pelusa y Lumiere), 5 pistas más de Paco, 15 encargos y su propio amanecer.
 5. **La calle viva.** Hecha: carretillas de reparto, 8 gatos de tejado, 12 inquilinos de cajas, un juguete por edificio, 10 secretos y el álbum.
-6. **Fiestas que vuelven y grandes obras absurdas.**
+6. **Fiestas y grandes obras.** Hecha: 7 fiestas de jueves a domingo que se van turnando, con adorno y prenda propios (la de fin de año, del 27 de diciembre al 6 de enero), y 4 grandes obras de 3 fases que mejoran toda la ciudad.
 7. **Entrar en los edificios.**
 8. **Parque de atracciones,** como barrio propio.
 9. **Dibujar tus propias calles.**

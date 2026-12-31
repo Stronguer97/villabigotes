@@ -1,5 +1,5 @@
 // Jugador simulado: comprueba el ritmo y que nada se rompe
-global.window=global;global.localStorage={d:{},getItem(k){return this.d[k]??null},setItem(k,v){this.d[k]=v}};const fs=require('fs');for(const f of['datos','ciudad','barrio'])eval.call(null,fs.readFileSync(__dirname+'/../www/'+f+'.js','utf8'));
+global.window=global;global.localStorage={d:{},getItem(k){return this.d[k]??null},setItem(k,v){this.d[k]=v}};const fs=require('fs');for(const f of['datos','ciudad','barrio','vida','fiestas'])eval.call(null,fs.readFileSync(__dirname+'/../www/'+f+'.js','utf8'));
 const C=Ciudad,D=Datos;let t=1e12;const t00=t;C.carga(t);const S=()=>C.S;let pend=[];C.on('hecho',m=>pend.push(m));C.on('pista',()=>{S().pista={x:1,z:4}});
 const log=s=>console.log(((t-t00)/60000).toFixed(1).padStart(7),s,JSON.stringify(Object.fromEntries(Object.entries(S().r).map(([k,v])=>[k,Math.floor(v)]))),'luz',C.luz());
 C.on('acaba',e=>log('acaba '+e.t+e.l));
