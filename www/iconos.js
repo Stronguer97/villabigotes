@@ -13,6 +13,7 @@ G_('caja','cab','Caja en la cabeza',(v,y)=>{R(X_-11,y-9,23,13,'#b98048');R(X_-11
 G_('bigotazo','cara','Bigotazo',(v,y)=>{if(v==='e')return;const x=v==='d'?31:X_;for(const s of v==='d'?[-1]:[-1,1]){E(x+s*4,y+17,4.5,2.2,'#2a1408');P([[x+s*6,y+15],[x+s*13,y+12],[x+s*9,y+18]],'#2a1408')}});
 G_('dormir','cab','Gorro de dormir',(v,y)=>{const s=v==='i'?-1:1;P([[X_-10,y+3],[X_+11,y+3],[X_+s*3,y-9]],'#4f6ad8');P([[X_+s*1,y-8],[X_+s*14,y-3],[X_+s*8,y-1]],'#4f6ad8');for(const[a,b]of[[-4,-1],[2,-3],[5,0]])R(X_+a,y+b,2,2,'#ffe98a');E(X_+s*14,y-1,2.5,2.5,'#fff');R(X_-11,y+2,23,3,'#dfe4fa')});
 G_('pez','cab','Sardina de sombrero',(v,y)=>{E(X_,y-3,12,5,'#8ab8e8');E(X_,y-1,10,3,'#d8ecff');P([[X_-10,y-3],[X_-18,y-9],[X_-18,y+3]],'#5a8ac8');R(X_+6,y-5,2,2,'#0a0a18');P([[X_-3,y-7],[X_+4,y-7],[X_,y-12]],'#5a8ac8')});
+G_('periscopio','cab','Gorro con periscopio',(v,y)=>{E(X_,y+1,11,6,'#2f8a78');R(X_-11,y+3,23,2,'#1f5f58');R(X_-2,y-12,5,12,'#a8b0d8');R(X_-2,y-14,11,5,'#a8b0d8');R(X_+6,y-13,3,3,'#ffd23f')});
 G_('sabana','cue2','Sábana de fantasma',(v,y)=>{P([[X_-8,y+20],[X_+9,y+20],[X_+13,y+37],[X_-12,y+37]],'#eef0ff');for(let i=0;i<4;i++)E(X_-9+i*6,y+37,3,2,'#eef0ff');R(X_-5,y+22,1,13,'#c8cdf0');R(X_+4,y+23,1,12,'#c8cdf0')});
 const I={
  carta:()=>G(()=>{R(3,7,22,15,'#fff4e0');P([[3,7],[25,7],[14,17]],'#e0c8a8');for(let i=0;i<10;i++){px(4+i,8+i*.9,'#a08868');px(24-i,8+i*.9,'#a08868')}E(14,17,3,3,'#e8305a')}),

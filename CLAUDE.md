@@ -30,9 +30,9 @@ Levantas una ciudad de gatos, edificio a edificio y calle a calle. Del género d
 
 ## Cómo está hecho
 
-- `www/` es el juego entero, sin compilar. `datos.js`: edificios, precios, vecinos, encargos y textos. `ciudad.js`: las reglas, sin dibujar nada y con la hora como dato, así que se prueban solas. `barrio.js`: amistades, buzón, Perito Pulgas, avisos y copia. `vida.js`: tejados, cajas, secretos y premios de los juguetes. `fiestas.js`: calendario de fiestas, papelillos y grandes obras. `juguetes.js`: los juegos de cinco segundos. `mapa.js`: la calle en PixiJS. `juego.js`: pantallas, guía y ajustes. `bigote.js`: el periódico. `novedades.js`: el botón Actualizar.
+- `www/` es el juego entero, sin compilar. `datos.js`: edificios, precios, vecinos, encargos y textos. `ciudad.js`: las reglas, sin dibujar nada y con la hora como dato, así que se prueban solas. `barrio.js`: amistades, buzón, Perito Pulgas, avisos y copia. `vida.js`: tejados, cajas, secretos y premios de los juguetes. `fiestas.js`: calendario de fiestas, papelillos y grandes obras. `juguetes.js`: los juegos de cinco segundos. `dentro.js`: el interior de los edificios. `mapa.js`: la calle en PixiJS. `juego.js`: pantallas, guía y ajustes. `bigote.js`: el periódico. `novedades.js`: el botón Actualizar.
 - `gatos.js`, `pixel.js`, `dibujos.js`, las letras y parte del sonido vienen del casino.
-- `arte/dibuja.js` monta edificios y adornos en 3D y `node arte/generar.js` los fotografía en `www/img` y `www/piezas.js` (antes: `npm i --prefix arte three`). `arte/icono.py` hace el icono. No se retocan las imágenes a mano.
+- `arte/dibuja.js` monta edificios y adornos en 3D y `node arte/generar.js` los fotografía en `www/img` y `www/piezas.js` (antes: `npm i --prefix arte three`). `arte/dentro.js` tiene las habitaciones: `node arte/generar.js dentro` las deja en `www/dentro`. `arte/icono.py` hace el icono. No se retocan las imágenes a mano.
 - Cada cambio en `main` compila, firma y publica una versión. El mensaje del commit sale como novedades en la app: escríbelo para quien juega.
 - Gabriel aprobó el 31-12-2026 publicar cada versión sin consultar.
 - Al salir de la app, la primera hora se produce a pleno ritmo y después a la quinta parte. Nada se para ni se pierde.

@@ -260,3 +260,6 @@ export function suelo(){semilla(3);const w=2500,h=1720,x0=14,z0=27,c=cam(w,h,x0,
  // en cuatro trozos, para no pasar del tamaño que admiten los móviles antiguos
  const tz=[];for(const j of[0,1])for(const i of[0,1]){const t=cv(w*D/2,h*D/2);t.getContext('2d').drawImage(o,-i*w*D/2,-j*h*D/2);tz.push(t.toDataURL('image/webp',.84))}
  return{img:tz,o:[-(v.x+1)/2*w,-(1-v.y)/2*h],w,h}}
+
+// Para los interiores
+export const luces=0;export{mat,liso,r,rnd,semilla,ladrillo,tablas,chapa,yeso,azulejo,ven,luzp,cam,cv};
