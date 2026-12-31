@@ -33,7 +33,7 @@ D.SECRETO={
  pedestal:{n:'El pedestal templado',t:'Tocaste cinco veces la estatua de Paco. Tosió.'},mudanza:{n:'Mareo',t:'Moviste el mismo edificio tres veces. Los de dentro votan no.'}};
 const dado=(a,b=0)=>{let x=(a*374761393+b*668265263)|0;x=Math.imul(x^x>>>13,1274126177);return((x^x>>>16)>>>0)/4294967296};
 /* Cada 25 minutos hay hasta tres gatos arriba. Se sabe por la hora, así que no hay nada que guardar */
-C.tejados=t=>{const S=C.S,E=S.ed.filter(e=>e.l>1&&!C.E(e).fijo&&!e.obra);if(!E.length)return[];const q=Math.floor(t/15e5),K=Object.keys(D.TEJADO),n=Math.min(3,Math.ceil(E.length/3)),L=[],a=Math.floor(dado(q)*K.length);for(let i=0;i<n;i++){const e=E[Math.floor(dado(q,i+1)*E.length)];if(!L.some(o=>o.e===e))L.push({e,id:K[(a+i*3)%K.length]})}return L};
+C.tejados=t=>{const S=C.S,E=S.ed.filter(e=>e.l>1&&!C.E(e).fijo&&C.E(e).calle!==2&&!e.obra);if(!E.length)return[];const q=Math.floor(t/15e5),K=Object.keys(D.TEJADO),n=Math.min(3,Math.ceil(E.length/3)),L=[],a=Math.floor(dado(q)*K.length);for(let i=0;i<n;i++){const e=E[Math.floor(dado(q,i+1)*E.length)];if(!L.some(o=>o.e===e))L.push({e,id:K[(a+i*3)%K.length]})}return L};
 C.saluda=id=>{const S=C.S;if(S.tej[id])return 0;S.tej[id]=1;const n=C.paga(1);S.r.big+=n;C.guarda();C.di('recursos');return n};
 /* Aparece una caja cada 40 minutos y esperan hasta tres. Ninguna se va sola */
 const CADA=4e6;

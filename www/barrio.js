@@ -53,14 +53,14 @@ D.PAREJA={
 const par=(a,b)=>[a,b].sort().join('-');
 const toca=(a,n,b,m)=>a.x<=b.x+m&&b.x<=a.x+n&&a.z<=b.z+m&&b.z<=a.z+n;
 /* Lo que nota un edificio de los que tiene pegados. Vale también para uno que aún se está colocando */
-C.vecindad=(o,yo)=>{const L=[];if(!D.EDIF[o.t]||D.EDIF[o.t].fijo)return L;for(const e of C.S.ed){if(e===o||e===yo||C.E(e).fijo||!toca(o,2,e,2))continue;for(const[a,b,p,q,t]of D.CERCA){if(a===o.t&&b===e.t)L.push({e,f:p,g:q,t});else if(b===o.t&&a===e.t)L.push({e,f:q,g:p,t})}}return L};
+C.vecindad=(o,yo)=>{const L=[];if(!D.EDIF[o.t]||D.EDIF[o.t].fijo)return L;for(const e of C.S.ed){if(e===o||e===yo||C.E(e).fijo||!toca(o,C.lado(o),e,C.lado(e)))continue;for(const[a,b,p,q,t]of D.CERCA){if(a===o.t&&b===e.t)L.push({e,f:p,g:q,t});else if(b===o.t&&a===e.t)L.push({e,f:q,g:p,t})}}return L};
 const acota=v=>Math.max(-.4,Math.min(.6,v));
 C.barrio=e=>acota(C.vecindad(e).filter(v=>v.e.l).reduce((s,v)=>s+v.f,0));
 C.parejas=e=>{const v=C.enEd(e),L=[];for(let i=0;i<v.length;i++)for(let j=i+1;j<v.length;j++){const k=par(v[i],v[j]);if(D.PAREJA[k])L.push([k,...D.PAREJA[k]])}return L};
 C.on('vecinos',()=>{for(const e of C.S.ed)for(const[k]of C.parejas(e))if(!C.S.parejas[k]){C.S.parejas[k]=1;C.di('pareja',k)}});
 /* Lo que da un edificio en unos minutos, y una paga a la medida de la calle */
 C.minutos=(e,m)=>Math.max(1,Math.round(C.E(e).cant[Math.max(0,e.l-1)]*60*m/C.E(e).cada));
-C.paga=k=>Math.max(20,Math.round(k*18*C.luz()/10)*10);
+C.paga=k=>Math.max(20,Math.round(k*18*C.luz()/10)*10,Math.round(k*.5*C.S.ed.reduce((s,e)=>s+(e.l&&C.E(e).da==='big'?C.minutos(e,1):0),0)/100)*100);
 
 /* ---------- Perito Pulgas ---------- */
 D.PERITO={n:'Perito Pulgas',g:{de:'mio',nombre:'Pulgas',pelo:'#7a4a30',marca:'peluche',ojos:'#6fcf57',lleva:{cab:'ciudad_casco',cara:'redondas',cue:'corbata'}}};

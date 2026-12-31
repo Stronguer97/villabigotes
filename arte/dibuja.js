@@ -227,8 +227,8 @@ function fondo(){
 
 /* ---------- Fotos ---------- */
 const cam=(w,h,x=0,y=0,z=0)=>{const c=new THREE.OrthographicCamera(-w/2/ESC,w/2/ESC,h/2/ESC,-h/2/ESC,.1,400);c.position.set(x+Math.sin(YAW)*Math.cos(EL)*150,y+Math.sin(EL)*150,z+Math.cos(YAW)*Math.cos(EL)*150);c.lookAt(x,y,z);c.updateMatrixWorld();return c};
-const foto=(p,w,h,c,sombra=1)=>{const s=new THREE.Scene();s.add(p.g);s.add(new THREE.AmbientLight(sombra?'#8878e8':'#a48cf0',sombra?1.35:1.9));const m=new THREE.DirectionalLight('#b0b4ff',1.45);const t=c.userData.t||[0,0,0];m.position.set(t[0]+10,26,t[2]+22);m.target.position.set(...t);s.add(m,m.target);m.castShadow=true;m.shadow.mapSize.set(4096,4096);const q=c.userData.q||9;Object.assign(m.shadow.camera,{left:-q,right:q,top:q,bottom:-q,far:120});m.shadow.bias=-.0005;m.shadow.normalBias=.03;
- if(sombra){const f=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({color:'#0a0628',opacity:.42}));f.rotation.x=-Math.PI/2;f.position.y=.002;f.receiveShadow=true;s.add(f)}
+export const foto=(p,w,h,c,sombra=1)=>{const s=new THREE.Scene();s.add(p.g);s.add(new THREE.AmbientLight(sombra?'#8878e8':'#a48cf0',sombra?1.35:1.9));const m=new THREE.DirectionalLight('#b0b4ff',1.45);const t=c.userData.t||[0,0,0];m.position.set(t[0]+10,26,t[2]+22);m.target.position.set(...t);s.add(m,m.target);m.castShadow=true;m.shadow.mapSize.set(4096,4096);const q=c.userData.q||9;Object.assign(m.shadow.camera,{left:-q,right:q,top:q,bottom:-q,far:120});m.shadow.bias=-.0005;m.shadow.normalBias=.03;
+ if(sombra&&!p.aire0){const f=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({color:'#0a0628',opacity:.42}));f.rotation.x=-Math.PI/2;f.position.y=.002;f.receiveShadow=true;s.add(f)}
  const g=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});g.setClearColor(0,0);g.setPixelRatio(D);g.setSize(w,h);g.shadowMap.enabled=true;g.shadowMap.type=THREE.PCFShadowMap;g.render(s,c);const o=cv(w*D,h*D);o.getContext('2d').drawImage(g.domElement,0,0);g.dispose();g.forceContextLoss();return o};
 const recorta=o=>{const d=o.getContext('2d').getImageData(0,0,o.width,o.height).data;let a=1e9,b=1e9,c=0,e=0;for(let y=0;y<o.height;y++)for(let x=0;x<o.width;x++)if(d[(y*o.width+x)*4+3]>6){a=Math.min(a,x);b=Math.min(b,y);c=Math.max(c,x);e=Math.max(e,y)}const q=cv(c-a+1,e-b+1);q.getContext('2d').drawImage(o,-a,-b);return[q,a,b]};
 const W=560,H=520,PX=280,PY=350;
@@ -237,8 +237,10 @@ const hacer=(n,args=[],giro=0)=>{semilla(n.length*31+(args[0]||0)*7+(args[1]||0)
  const c=cam(W,H);c.setViewOffset(W,H,W/2-PX,H/2-PY,W,H);c.updateProjectionMatrix();const[o,x,y]=recorta(foto(p,W,H,c));
  const hs=p.halos.map(([a,b,d,k,rad,al,s])=>{const v=new THREE.Vector3(a,b,d).applyMatrix4(p.g.matrixWorld).project(c);return[+((v.x+1)/2*W-PX).toFixed(1),+((1-v.y)/2*H-PY).toFixed(1),k,rad,al,s]});
  let rot;if(p.rot){const[a,b,d,w,h,k,bg]=p.rot,v=new THREE.Vector3(a-w/2,b+h,d+.1).applyMatrix4(p.g.matrixWorld).project(c);rot=[+((v.x+1)/2*W-PX).toFixed(1),+((1-v.y)/2*H-PY).toFixed(1),w,h,k,bg]}
+ /* camino de un vagón: punto en la foto, hacia dónde mira, si lo tapa algo y su altura */
+ let via;if(p.via){const ray=new THREE.Raycaster(),oj=new THREE.Vector3(Math.sin(YAW)*Math.cos(EL),Math.sin(EL),Math.cos(YAW)*Math.cos(EL)),n=p.via.length;via=p.via.map((q,i)=>{const a=p.via[(i+n-1)%n],b=p.via[(i+1)%n],v=new THREE.Vector3(...q);ray.set(new THREE.Vector3(q[0],q[1]+.75,q[2]),oj);const t=ray.intersectObject(p.tapa||new THREE.Group(),true).length?1:0,u=v.project(c);return[+((u.x+1)/2*W-PX).toFixed(1),+((1-u.y)/2*H-PY).toFixed(1),((Math.round(Math.atan2(b[0]-a[0],b[2]-a[2])/Math.PI*8)%16)+16)%16,t,+q[1].toFixed(2)]})}
  let tej;if(DEC.includes(n)&&args[0]>1)tej=tejado(p,c);
- return{img:o,x:x/D-PX,y:y/D-PY,halos:hs,rot,tej}};
+ return{img:o,x:x/D-PX,y:y/D-PY,halos:hs,rot,tej,via}};
 /* Un sitio llano del tejado, a la vista de la cámara, donde quepa un gato */
 const DEC=['ayto','bar','rasca','atunes','leche','hilos','cajas','neon','cine','hotel','casa'];
 function tejado(p,c){const r=new THREE.Raycaster(),ab=new THREE.Vector3(0,-1,0),oj=new THREE.Vector3(Math.sin(YAW)*Math.cos(EL),Math.sin(EL),Math.cos(YAW)*Math.cos(EL)),alto=(x,z)=>{r.set(new THREE.Vector3(x,20,z),ab);const h=r.intersectObject(p.g,true)[0];return h?h.point.y:0};let m=null,v=-1e9;
@@ -250,8 +252,8 @@ for(const l of[1,2,3])LISTA.push([`muelle${l}`,'muelle',[l],0]);for(const l of[0
 for(const n of['faro','luna','ovillo','rascador'])for(const l of[1,2,3])LISTA.push([n+l,n,[l],0]);
 export const pieza=n=>{const[,k,a,g]=LISTA.find(q=>q[0]===n);return hacer(k,a,g)};
 // Hoja con todas las piezas y sus medidas
-export function hojas(ancho=2048){const P=LISTA.map(([n])=>({n,...pieza(n)})).sort((a,b)=>b.img.height-a.img.height),M={},H=[];let c,x=0,y=0,f=0;const nueva=()=>{c=cv(ancho,ancho);H.push({c,alto:0});x=y=f=0};nueva();
- for(const p of P){const w=p.img.width+4,h=p.img.height+4;if(x+w>ancho){x=0;y+=f;f=0}if(y+h>ancho)nueva();c.getContext('2d').drawImage(p.img,x+2,y+2);M[p.n]={h:H.length-1,m:[x+2,y+2,p.img.width,p.img.height],o:[p.x,p.y],luz:p.halos,...(p.rot&&{rot:p.rot}),...(p.tej&&{tej:p.tej})};x+=w;f=Math.max(f,h);H.at(-1).alto=Math.max(H.at(-1).alto,y+h)}
+export function hojas(ancho=2048,L=LISTA){const P=L.map(([n,k,a,g])=>({n,...hacer(k,a,g)})).sort((a,b)=>b.img.height-a.img.height),M={},H=[];let c,x=0,y=0,f=0;const nueva=()=>{c=cv(ancho,ancho);H.push({c,alto:0});x=y=f=0};nueva();
+ for(const p of P){const w=p.img.width+4,h=p.img.height+4;if(x+w>ancho){x=0;y+=f;f=0}if(y+h>ancho)nueva();c.getContext('2d').drawImage(p.img,x+2,y+2);M[p.n]={h:H.length-1,m:[x+2,y+2,p.img.width,p.img.height],o:[p.x,p.y],luz:p.halos,...(p.rot&&{rot:p.rot}),...(p.tej&&{tej:p.tej}),...(p.via&&{via:p.via})};x+=w;f=Math.max(f,h);H.at(-1).alto=Math.max(H.at(-1).alto,y+h)}
  return{M,img:H.map(q=>{const o=cv(ancho,q.alto);o.getContext('2d').drawImage(q.c,0,0);return o.toDataURL('image/webp',.92)})}}
 export function suelo(){semilla(3);const w=2500,h=1720,x0=14,z0=27,c=cam(w,h,x0,0,z0);c.userData={t:[x0,0,z0],q:62};const o=foto(fondo(),w,h,c,0),q=o.getContext('2d'),v=new THREE.Vector3(0,0,0).project(c);
  // los bordes se funden con la noche
