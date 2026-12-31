@@ -1,6 +1,6 @@
 # Villabigotes: etapas e ideas
 
-**Estado: etapa 2 hecha: la primera versión está publicada.** Toca que Gabriel la pruebe y diga qué cambiar.
+**Estado: el 31-12-2026 Gabriel probó la primera versión, le gustó y pidió desarrollar todo lo apuntado e ir sacando versiones.** Se publica cada etapa sin esperar respuesta y se corrige sobre la marcha.
 
 ## Decidido con Gabriel (31-12-2026)
 
@@ -27,22 +27,15 @@
 
 1. **Preguntas y pantallas.** Hecha.
 2. **Primera versión: una calle.** 6 edificios con 3 niveles y casas repetibles, 3 recursos, 4 vecinos con manías, 15 encargos con diálogos, mirones, *El Bigote*, primeras pistas de Paco, adornos, telefonillos, amanecer y la APK con su botón Actualizar.
-3. **Segunda calle** (propuesta), con sus edificios, vecinos, recursos e historia. A partir de ahí crece por calles.
-
-No se empieza una etapa sin cerrar la anterior.
+3. **Vida de barrio.** Hecha: edificios que se llevan bien o mal, parejas de vecinos, rótulos propios, Perito Pulgas, buzón de quejas, reloj tramposo, avisos del móvil y copia de seguridad.
+4. **Segunda calle,** con sus edificios, vecinos, recursos e historia.
+5. **La calle viva:** reparto a la vista, tejados, cajas con alguien dentro, un juguete por edificio y más secretos.
+6. **Álbum, fiestas que vuelven y grandes obras absurdas.**
+7. **Entrar en los edificios.**
+8. **Parque de atracciones,** como barrio propio.
+9. **Dibujar tus propias calles.**
 
 ## Más adelante
-
-**Pronto**
-
-- Más recursos y edificios de producción.
-- Vecinos que se llevan bien o mal según dónde coloques cada edificio.
-- Perito Pulgas, el inspector que siempre encuentra una pega.
-- Buzón de quejas: una carta absurda al día y consecuencias al siguiente.
-- Ponerle nombre a los edificios y que salga en el rótulo.
-- Avisos del móvil al acabar una obra larga, que se puedan quitar.
-- El reloj tramposo: si adelantas la hora, funciona, pero un vecino lo comenta.
-- Copia de seguridad de la partida.
 
 **Después**
 

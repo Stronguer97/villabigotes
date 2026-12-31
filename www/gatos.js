@@ -106,5 +106,5 @@ const foto=(g,v='f',paso=0,ojos='',cola=0,c)=>{c??=lienzo(W,H);c.getContext('2d'
 const VISTAS=['f','e','d','i'],COLS=8;
 const hoja=g=>{const c=lienzo(W*COLS,H*4),q=c.getContext('2d');VISTAS.forEach((v,j)=>{for(let i=0;i<COLS;i++)q.drawImage(i<4?foto(g,v,i,'',i*.8):i<6?foto(g,v,0,'',i===4?1.5:-1.500):foto(g,v,0,i===6?'cerrados':'feliz',0),i*W,j*H)});return c};
 const dibujo=(n,c)=>sobre(lienzo(9,9),()=>RAS[n](c||ROPA[n].c[0]));
-return{W,H,RAZA,ROPA,PELO,MARCA,OJOS,VISTAS,COLS,foto,hoja,dibujo,raza,sobre,lienzo,
+return{letras:s=>[...s.toUpperCase()].filter(c=>F[c]).join('').trim(),W,H,RAZA,ROPA,PELO,MARCA,OJOS,VISTAS,COLS,foto,hoja,dibujo,raza,sobre,lienzo,
  nombre:g=>g.nombre?.trim()||RAZA[g.de]?.n||'Gato'}})();

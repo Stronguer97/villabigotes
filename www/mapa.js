@@ -23,19 +23,24 @@ async function montar(sitio){
 
 /* Una pieza con su sombra y sus luces, puesta en un punto de la cuadrícula */
 function pieza(n,x,z,o={}){const p=PIEZAS.p[n],[X,Y]=iso(x,z),nodo=new PIXI.Container();nodo.position.set(X,Y);nodo.zIndex=(o.prof??x+z)*10;const s=new PIXI.Sprite(trozo(n));s.position.set(p.o[0],p.o[1]);s.scale.set(.5);nodo.addChild(s);capa.obj.addChild(nodo);
+ if(o.rot&&p.rot)rotulo(nodo,p.rot,o.rot,n.endsWith('g'));
  const luces=[];for(const[a,b,k,rad,al,suelo]of o.sinluz?[]:p.luz){const h=new PIXI.Sprite(halo(k));h.anchor.set(.5);h.position.set(X+a,Y+b);h.width=rad*2;h.height=rad*(suelo?1:2);h.blendMode='add';h.alpha=al;h.a0=al;(suelo?capa.charco:capa.luz).addChild(h);luces.push(h)}
  return{n,x,z,nodo,s,luces,X,Y,p,bote:9,quita(){nodo.destroy({children:true});luces.forEach(l=>l.destroy())}}}
+/* Rótulo propio: se pinta sobre el cartel de la pieza, siguiendo su inclinación */
+function rotulo(nodo,[x,y,w,h,k,bg],tx,g){const W=Math.round(w*16),H=Math.round(h*16),z=H>=20&&tx.length*12+7<=W?2:1,q=Math.max(W,tx.length*6*z+7),c=document.createElement('canvas');c.width=q;c.height=H;const o=T;T=c.getContext('2d');R(0,0,q,H,bg);R(0,0,q,1,k);R(0,H-1,q,1,k);R(0,0,1,H,k);R(q-1,0,1,H,k);word(tx,Math.round((q-tx.length*6*z+z)/2),Math.round((H-7*z)/2),z,k);T=o;
+ const tex=PIXI.Texture.from(c,true);tex.source.scaleMode='nearest';const s=new PIXI.Sprite(tex),e=Math.min(1,3.75*16/q),u=e/16,D_=q/16*e,m0=(w-D_)/2,dy=g?-10.607:10.607;s.setFromMatrix(new PIXI.Matrix(21.213*u,dy*u,0,25.98/16,x+m0*21.213,y+m0*dy));nodo.addChild(s)}
 const nombre=e=>{const g=e.g?'g':'';if(!e.l)return'obra'+g;if(e.t==='muelle')return'muelle'+e.l;return(e.t==='casa'?`casa${e.v||0}${e.l}`:e.t+e.l)+g};
 const centro=o=>{const n=C.lado(o)/2;return[o.x+n,o.z+n]};
 // Pone o cambia el dibujo de un edificio o adorno según su estado
-function pon(o){const v=obj.get(o),[x,z]=centro(o),n=o.t in D.EDIF?nombre(o):o.t+(D.ADORNO[o.t].gira&&o.g?'g':''),andamio=o.obra&&o.l>0&&o.t!=='muelle',clave=[n,x,z,andamio].join();if(v?.clave===clave)return v;
- const nuevo=!v;v?.partes.forEach(p=>p.quita());v?.marca?.destroy({children:true});const partes=[pieza(n,x,z)];if(andamio)partes.push(pieza('andamio'+(o.g?'g':''),x,z,{prof:x+z+.02}));const w={o,clave,partes,cuerpo:partes[0],marca:null,mk:''};obj.set(o,w);if(!nuevo||listo)w.cuerpo.bote=0;return w}
+function pon(o){const v=obj.get(o),[x,z]=centro(o),n=o.t in D.EDIF?nombre(o):o.t+(D.ADORNO[o.t].gira&&o.g?'g':''),andamio=o.obra&&o.l>0&&o.t!=='muelle',clave=[n,x,z,andamio,o.nom].join();if(v?.clave===clave)return v;
+ const nuevo=!v;v?.partes.forEach(p=>p.quita());v?.marca?.destroy({children:true});const partes=[pieza(n,x,z,{rot:o.l&&o.nom?Gatos.letras(o.nom):''})];if(andamio)partes.push(pieza('andamio'+(o.g?'g':''),x,z,{prof:x+z+.02}));const w={o,clave,partes,cuerpo:partes[0],marca:null,mk:''};obj.set(o,w);if(!nuevo||listo)w.cuerpo.bote=0;return w}
 function rehaz(){for(const[o,v]of obj)if(!C.S.ed.includes(o)&&!C.S.ad.includes(o)){v.partes.forEach(p=>p.quita());v.marca?.destroy({children:true});obj.delete(o)}[...C.S.ed,...C.S.ad].forEach(pon);solares();farolas()}
 const MZ=[];
 function solares(){D.MANZANA.forEach((m,i)=>{const ab=C.S.man.includes(i);if(ab){MZ[i]?.forEach(q=>q.destroy?q.destroy():q.quita());MZ[i]=null;return}if(MZ[i])return;const g=new PIXI.Graphics().poly([iso(m.x,m.z),iso(m.x+m.w,m.z),iso(m.x+m.w,m.z+m.h),iso(m.x,m.z+m.h)].flat()).fill({color:0x0a0628,alpha:.5});capa.solar.addChild(g);const L=[g];
   for(let a=0;a<m.w;a++)L.push(pieza('valla',m.x+a+.5,m.z+.08),pieza('valla',m.x+a+.5,m.z+m.h-.08));for(let a=0;a<m.h;a++)L.push(pieza('vallag',m.x+.08,m.z+a+.5),pieza('vallag',m.x+m.w-.08,m.z+a+.5));const c=pieza('cartel',m.x+m.w/2,m.z+m.h/2);c.solar=i;L.push(c);MZ[i]=L})}
 const FAR=[[1.5,4.2],[4.5,5.8],[4.5,4.2],[1.5,5.8],[8.5,4.2],[9.5,5.8],[6.2,1.5],[7.8,2.5],[6.2,8.5],[7.8,7.5],[11.5,4.2],[12.5,5.8],[2,10.2],[5.6,10.2],[8.4,10.2],[12,10.2]];
 function farolas(){const n=2+Math.floor(C.luz()/2);FAR.forEach((f,i)=>{const e=i<n?1:0;if(fijos[i]?.e===e)return;const nueva=fijos[i]&&e;fijos[i]?.quita();fijos[i]=pieza(e?'farola':'farola0',...f);fijos[i].e=e;fijos[i].far=1;if(nueva){fijos[i].bote=0;chispas(fijos[i].X,fijos[i].Y-65,10)}});
+ if(!capa.buzon)capa.buzon=pieza('buzon',3.1,4.12);
  if(!capa.casino){capa.casino=pieza('casino',-3.75,5);capa.casino.casino=1}
  const k=lim(C.luz()/28,0,1),c=v=>Math.round(v);capa.piso.tint=(c(150+105*k)<<16)|(c(150+105*k)<<8)|c(175+80*k)}
 
@@ -49,11 +54,14 @@ const frente=(o,i=0)=>{const n=C.lado(o),k=[.5,1.5,1,0,2][i%5];if(o.t==='muelle'
 // Reparte a los gatos: el alcalde, los vecinos, los mirones y quien pasea
 function pueblo(){const S=C.S;if(!S.gato)return;const quiero=new Map();quiero.set('yo',{g:S.gato,x:3.5,z:5});for(const v in S.vec)quiero.set(v,{g:D.vecino(v).g,x:v==='levi'?2.5:0.5,z:4.6});
  const np=lim(1+C.casas()+Math.floor(C.encanto()/12),1,7);for(let i=0;i<np;i++)quiero.set('p'+i,{g:D.PASEA[i%D.PASEA.length],x:az(0,13),z:uno([4.3,5.5,10.5])});const ob=C.obras().length;for(let i=0;i<(ob?3:0);i++)quiero.set('m'+i,{g:D.MIRON[i],x:[0,13,6.5][i],z:4.5});
+ if(S.per.aqui)quiero.set('perito',{g:D.PERITO.g,x:13.5,z:5});
  for(const q of[...gatos])if(!quiero.has(q.id)){if(q.id[0]==='m'&&!q.adios){q.adios=1;ir(q,[uno([0.3,13.6]),4.5]);continue}if(!q.adios||!q.ruta.length)quitaGato(q)}
  for(const[id,o]of quiero){const q=gatos.find(q=>q.id===id);if(!q)gato(id,o.g,o.x,o.z);else{q.adios=0;if(JSON.stringify(q.g)!==JSON.stringify(o.g)){q.g=o.g;q.h=hojaDe(o.g)}}}}
+const FIJA={};
 const ir=(q,p)=>{const r=camino([q.x,q.z],p);if(r){q.ruta=r;return true}return false};
 function piensa(q){const S=C.S;q.esp=az(2.5,7);const vec=S.vec[q.id],ob=C.obras();
  if(vec?.en){const e=C.ed(vec.en);if(e){if(e.t==='muelle'){q.x=e.x+az(.3,.95);q.z=e.z+az(.2,2.2);q.v=uno(['f','d','i']);q.esp=q.id==='nami'?az(.6,1.6):az(3,6);q.salto=q.id==='nami'?0:9;return}ir(q,frente(e,Math.random()*3|0));q.mira=e.obra?'e':'f';return}}
+ if(q.id==='perito'){const e=C.tapaPerito();if(e){const[a,b]=frente(e,uno([0,1]));if(Math.hypot(q.x-a,q.z-b)>.3)ir(q,[a,b]);q.mira=uno(['e','e','f']);if(Math.random()<.35)habla(q,uno(['Mmm.','Ajá.','Esto mide. Mucho.','¿Y este tornillo?','Lo apunto.']),1)}return}
  if((q.id[0]==='m'||(q.id==='reme'&&!vec?.en))&&ob.length&&!q.adios){const e=ob[0],i=q.id==='reme'?2:[0,1,3][+q.id[1]],[a,b]=frente(e,i),p=e.t==='muelle'?[e.x+.4+i*.35,11.4]:e.g?[Math.min(13.9,a+.5),lim(b,0,11.9)]:[lim(a,0.1,13.9),b+.5];if(Math.hypot(q.x-p[0],q.z-p[1])>.3)ir(q,p);q.mira='e';if(Math.random()<.4)habla(q,uno(D.MIRA),1);return}
  q.mira='f';if(q.id==='yo'){if(q.manual>0){q.manual--;return}q.esp=az(6,14)}for(let i=0;i<5;i++)if(ir(q,[az(0.2,13.8),uno([4.2,4.6,5.3,5.7,10.4,11.3])]))break;if(q.id[0]==='p'&&Math.random()<.1)habla(q,uno(D.CALLE),1)}
 function mueveGato(q,dt){q.t+=dt;q.salto+=dt;q.feliz=Math.max(0,q.feliz-dt);q.ciego-=dt;if(q.ciego<-.13)q.ciego=az(2,6);let f;
@@ -78,6 +86,9 @@ function marca(v){const e=v.o;if(!(e.t in D.EDIF))return;const q=D.EDIF[e.t],k=e
  const m=v.marca;if(!m)return;m.visible=!fant&&!congelado;const Y=v.cuerpo.Y-alto(e)-(k==='obra'&&e.l?24:4);m.position.set(v.cuerpo.X,Y+(k==='rec'&&!suave.matches?Math.sin(t*3+e.id)*2.5:0));m.scale.set(1/Math.max(.75,cam.z));
  if(k==='obra'){const s=Math.ceil(C.quedaObra(e)/1000),p=1-e.obra.q/e.obra.tot,x=tiempo(s);if(m.tx.text!==x)m.tx.text=x;m.ba.clear().rect(-47,-9,94,13).fill('#080a1c').rect(-45,-7,90,9).fill('#0d0828').rect(-45,-7,90*lim(p,0,1),9).fill('#5cf08a')}}
 const tiempo=s=>s<60?`${s} s`:s<3600?`${Math.floor(s/60)} min${s<600&&s%60?` ${s%60} s`:''}`:`${Math.floor(s/3600)} h${Math.floor(s%3600/60)?` ${Math.floor(s%3600/60)} min`:''}`;
+/* Avisos sueltos sobre cosas que no son edificios: el buzón y el perito */
+const sueltas=new Map();
+function avisa(k,ic,pos,f){const v=sueltas.get(k);if(v&&v.ic===ic)return;if(v){v.n.destroy({children:true});sueltas.delete(k)}if(!ic)return;const n=new PIXI.Container(),b=new PIXI.Graphics().rect(-23,-50,46,42).rect(-20,-53,40,48).fill('#0b0722').rect(-20,-50,40,42).fill('#ffe98a').rect(-5,-8,10,4).fill('#ffe98a').rect(-3,-4,6,3).fill('#ffe98a'),s=new PIXI.Sprite(icono(ic));s.anchor.set(.5);s.y=-29;s.scale.set(1.15);n.addChild(b,s);capa.marca.addChild(n);sueltas.set(k,{ic,n,pos,f})}
 // La pista de Paco brilla en la calle
 function pista(){const p=C.S.pista;if(p&&!capa.pista){const n=capa.pista=new PIXI.Container(),h=new PIXI.Sprite(halo('#ffe98a'));h.anchor.set(.5);h.width=h.height=90;h.blendMode='add';const s=new PIXI.Sprite(icono(D.PISTA[C.S.pistas].i)),b=new PIXI.Sprite(icono('brillo'));s.anchor.set(.5,1);b.anchor.set(.5);b.scale.set(.6);b.position.set(14,-26);n.addChild(h,s,b);n.b=b;n.h=h;const[X,Y]=iso(p.x,p.z);n.position.set(X,Y);n.zIndex=(p.x+p.z)*10+5;capa.obj.addChild(n)}else if(!p&&capa.pista){capa.pista.destroy({children:true});capa.pista=null}}
 
@@ -98,6 +109,8 @@ const lleva=(a,b)=>{const[x,z]=casilla(...delMundo(a,b));fant.x=lim(Math.round(x
 const dentro=(p,X,Y)=>{const a=(X-p.X-p.p.o[0])*2,b=(Y-p.Y-p.p.o[1])*2,m=p.p.m;if(a<0||b<0||a>=m[2]||b>=m[3])return false;const h=alfa[p.p.h],i=((m[1]+b>>2)*h.w+(m[0]+a>>2))*4+3;return h.d[i]>170};
 function toca(a,b){if(fant){lleva(a,b);Sonido.clic();return}const[X,Y]=delMundo(a,b);
  for(const v of obj.values())if(v.marca&&v.marca.visible){const m=v.marca,k=m.scale.x;if(Math.abs(X-m.x)<(v.o.obra?50:26)*k&&Y>m.y-(v.o.obra?36:58)*k&&Y<m.y+6*k)return di('edificio',v.o,1)}
+ for(const v of sueltas.values()){const k=v.n.scale.x;if(v.n.visible&&Math.abs(X-v.n.x)<27*k&&Y>v.n.y-58*k&&Y<v.n.y+6*k)return v.f()}
+ if(dentro(capa.buzon,X,Y)){capa.buzon.bote=0;return di('buzon')}
  if(capa.pista&&Math.hypot(X-capa.pista.x,Y-capa.pista.y+14)<30)return di('pista',X,capa.pista.y-20);
  const L=[];for(const q of gatos)if(Math.abs(X-q.n.x)<13&&Y>q.n.y-36&&Y<q.n.y+5)L.push([q.n.zIndex+4,()=>{q.feliz=1.4;q.salto=0;q.v='f';q.ruta=[];q.esp=2.5;di('gato',q)}]);
  for(const v of obj.values())if(v.partes.some(p=>dentro(p,X,Y)))L.push([v.cuerpo.nodo.zIndex,()=>di(v.o.t in D.EDIF?'edificio':'adorno',v.o,0)]);
@@ -110,7 +123,7 @@ function toca(a,b){if(fant){lleva(a,b);Sonido.clic();return}const[X,Y]=delMundo(
 /* ---------- Colocar ---------- */
 function dibujaFant(){const f=fant;f.p?.quita();const o={t:f.t,x:f.x,z:f.z,g:f.g,l:f.l||1,v:f.v||0};f.p=pieza(f.t in D.EDIF?nombre(o):f.t+(D.ADORNO[f.t].gira&&f.g?'g':''),f.x+f.n/2,f.z+f.n/2,{sinluz:1});f.ok=C.libre(f.t,f.x,f.z,f.yo);f.p.s.tint=f.ok?0xffffff:0xff8090;f.p.nodo.alpha=.88;f.p.nodo.zIndex+=6;
  rejilla.clear();for(const i of C.S.man){const m=D.MANZANA[i];for(let a=0;a<=m.w;a++)rejilla.moveTo(...iso(m.x+a,m.z)).lineTo(...iso(m.x+a,m.z+m.h));for(let a=0;a<=m.h;a++)rejilla.moveTo(...iso(m.x,m.z+a)).lineTo(...iso(m.x+m.w,m.z+a))}rejilla.stroke({color:0xb8a8f0,width:1,alpha:.55});
- rejilla.poly([iso(f.x,f.z),iso(f.x+f.n,f.z),iso(f.x+f.n,f.z+f.n),iso(f.x,f.z+f.n)].flat()).fill({color:f.ok?0x5cf08a:0xff3b5c,alpha:.45}).stroke({color:f.ok?0x8af0b8:0xff8fa8,width:2});di('fantasma',f)}
+ rejilla.poly([iso(f.x,f.z),iso(f.x+f.n,f.z),iso(f.x+f.n,f.z+f.n),iso(f.x,f.z+f.n)].flat()).fill({color:f.ok?0x5cf08a:0xff3b5c,alpha:.45}).stroke({color:f.ok?0x8af0b8:0xff8fa8,width:2});for(const v of f.t in D.EDIF?C.vecindad(f,f.yo):[]){const s=v.f+v.g,c=s>0?0x5cf08a:s<0?0xff5a78:0xb8a8f0,a=iso(f.x+1,f.z+1),b=iso(v.e.x+1,v.e.z+1);rejilla.moveTo(...a).lineTo(...b).stroke({color:c,width:5,alpha:.8}).poly([iso(v.e.x,v.e.z),iso(v.e.x+2,v.e.z),iso(v.e.x+2,v.e.z+2),iso(v.e.x,v.e.z+2)].flat()).stroke({color:c,width:4,alpha:.9})}di('fantasma',f)}
 function coloca(q){suelta();const n=C.lado(q);let p=q.yo?[q.yo.x,q.yo.z]:null;if(!p){const[cx,cz]=casilla(...delMundo(app.screen.width/2,app.screen.height*.45));let m=1e9;for(let x=0;x<D.NX;x++)for(let z=0;z<10;z++)if(C.libre(q.t,x,z)){const d=Math.hypot(x+n/2-cx,z+n/2-cz)+(n===2&&(x%2||z%2)?.7:0);if(d<m){m=d;p=[x,z]}}if(!p)return false}
  fant={...q,n,x:p[0],z:p[1],g:q.yo?.g||0,l:q.yo?.l,v:q.yo?.v??(q.t==='casa'?(C.S.sig*7+C.casas()+1)%3:0)};if(q.yo){const v=obj.get(q.yo);v.partes.forEach(p=>{p.nodo.visible=false;p.luces.forEach(l=>l.visible=false)})}dibujaFant();const[X,Y]=iso(fant.x+n/2,fant.z+n/2);mira(X,Y,Math.max(1,Math.min(cam.z,1.4)),40);return true}
 const gira=()=>{fant.g=1-fant.g;dibujaFant()},suelta=()=>{if(!fant)return;fant.p?.quita();rejilla.clear();const y=fant.yo;fant=null;if(y){const v=obj.get(y);if(v){v.clave='';pon(y)}}};
@@ -122,7 +135,8 @@ function pinta(dt){if(!listo)return;
  if(inercia){cam.x-=inercia[0]*dt*1000/cam.z;cam.y-=inercia[1]*dt*1000/cam.z;inercia=inercia.map(v=>v*Math.exp(-dt*5));if(Math.hypot(...inercia)<.02)inercia=null;limita()}
  mundo.scale.set(cam.z);mundo.position.set(...pant(0,0));alba.width=app.screen.width;alba.height=app.screen.height;
  for(const q of[...gatos])mueveGato(q,dt);pista();if(capa.pista){capa.pista.b.rotation=t;capa.pista.h.alpha=.5+.25*Math.sin(t*4)}
- const bota=p=>{p.bote+=dt;const k=p.bote,a=suave.matches||k>.7?0:Math.sin(k*20)*Math.exp(-k*6)*.14;p.nodo.scale.set(1-a*.6,1+a)};for(const v of obj.values()){v.partes.forEach(bota);marca(v)}fijos.forEach(bota);capa.casino&&bota(capa.casino);
+ const bota=p=>{p.bote+=dt;const k=p.bote,a=suave.matches||k>.7?0:Math.sin(k*20)*Math.exp(-k*6)*.14;p.nodo.scale.set(1-a*.6,1+a)};for(const v of obj.values()){v.partes.forEach(bota);marca(v)}fijos.forEach(bota);capa.buzon&&bota(capa.buzon);for(const v of sueltas.values()){const p=v.pos();v.n.visible=!!p&&!fant&&!congelado;if(p){v.n.position.set(p[0],p[1]+(suave.matches?0:Math.sin(t*3)*2.5));v.n.scale.set(1/Math.max(.75,cam.z))}}
+ capa.casino&&bota(capa.casino);
  if(!suave.matches){const b=.9+.1*Math.sin(t*2.3);capa.charco.alpha=b;const c=capa.casino;c&&c.luces.forEach((l,i)=>l.alpha=l.a0*(i>1?((Math.floor(t*5)+i)%3?1:.25):1))}
  fx=fx.filter(p=>{p.t+=dt;p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.s.position.set(p.x,p.y);p.s.alpha=(p.a||1)*lim((1-p.t/p.d)*2,0,1);if(p.t<p.d)return true;p.s.destroy({children:true});return false});
  for(const g of[...globos]){g.t+=dt;if(g.t>g.d||!gatos.includes(g.q)){cierra(g);continue}g.w||=g.e.offsetWidth;const[X,Y]=pant(g.q.n.x,g.q.n.y-38),W=app.screen.width,x=lim(X,g.w/2+10,W-g.w/2-10);g.e.style.transform=`translate(${Math.round(x-g.w/2)}px,${Math.round(Y)}px) translateY(-100%)`;g.e.style.setProperty('--dx',X-x+'px')}
@@ -132,6 +146,6 @@ function senala(o){flecha.o=o;flecha.d=!o?null:()=>{if(o.pista)return capa.pista
 // Foto para el periódico: un trozo de la calle de verdad
 function foto(o,w=326,h=206){const v=obj.get(o)?.cuerpo||capa.casino,k=1.5,f=new PIXI.Rectangle(v.X-w/k/2,v.Y-52-h/k/2,w/k,h/k);capa.marca.visible=false;try{const c=app.renderer.extract.canvas({target:mundo,frame:f,resolution:k*1.5,clearColor:'#0a0820'}),q=document.createElement('canvas');q.width=w*1.5;q.height=h*1.5;q.getContext('2d').drawImage(c,0,0,q.width,q.height);return q.toDataURL('image/jpeg',.82)}catch(e){console.warn(e);return''}finally{capa.marca.visible=true}}
 async function amanece(){const T=suave.matches?1200:9000;gatos.forEach(q=>{q.feliz=9;q.salto=0});mira(140,200,.72);const i=performance.now();return new Promise(r=>{const f=()=>{const k=(performance.now()-i)/T;alba.alpha=k<.35?k/.35*.5:k<.75?.5:Math.max(0,(1-k)/.25*.5);if(!suave.matches&&Math.random()<.35){const[X,Y]=delMundo(az(20,app.screen.width-20),az(120,app.screen.height*.6));chispas(X,Y,9)}for(const q of gatos)if(Math.random()<.03){q.salto=0;q.feliz=2}if(k<1)requestAnimationFrame(f);else{alba.alpha=0;r()}};f()})}
-return{on,montar,rehaz,pon,pueblo,coloca,gira,suelta,senala,foto,amanece,mira,miraA,habla,chispas,humo,cifra,vuela,tiempo,pant,iso,pasa,
+return{on,avisa,gato:id=>gatos.find(q=>q.id===id),montar,rehaz,pon,pueblo,coloca,gira,suelta,senala,foto,amanece,mira,miraA,habla,chispas,humo,cifra,vuela,tiempo,pant,iso,pasa,
  get fant(){return fant},get gatos(){return gatos},de:o=>obj.get(o),bota:o=>{const v=obj.get(o);if(v)v.partes.forEach(p=>p.bote=0)},cam,
  arranca(){app.start()},para(){app.stop()},_app:()=>app,_flecha:()=>flecha,capa}})();

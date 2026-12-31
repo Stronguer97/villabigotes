@@ -4,6 +4,13 @@
   "webDir": "www",
   "backgroundColor": "#0a0820",
   "plugins": {
-    "SystemBars": { "insetsHandling": "native", "style": "DARK" }
+    "SystemBars": {
+      "insetsHandling": "native",
+      "style": "DARK"
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_aviso",
+      "iconColor": "#FFD23F"
+    }
   }
 }

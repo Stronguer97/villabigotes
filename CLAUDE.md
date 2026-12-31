@@ -30,9 +30,11 @@ Levantas una ciudad de gatos, edificio a edificio y calle a calle. Del género d
 
 ## Cómo está hecho
 
-- `www/` es el juego entero, sin compilar. `datos.js`: edificios, precios, vecinos, encargos y textos. `ciudad.js`: las reglas, sin dibujar nada y con la hora como dato, así que se prueban solas. `mapa.js`: la calle en PixiJS. `juego.js`: pantallas, guía y ajustes. `bigote.js`: el periódico. `novedades.js`: el botón Actualizar.
+- `www/` es el juego entero, sin compilar. `datos.js`: edificios, precios, vecinos, encargos y textos. `ciudad.js`: las reglas, sin dibujar nada y con la hora como dato, así que se prueban solas. `barrio.js`: amistades, buzón, Perito Pulgas, avisos y copia. `mapa.js`: la calle en PixiJS. `juego.js`: pantallas, guía y ajustes. `bigote.js`: el periódico. `novedades.js`: el botón Actualizar.
 - `gatos.js`, `pixel.js`, `dibujos.js`, las letras y parte del sonido vienen del casino.
 - `arte/dibuja.js` monta edificios y adornos en 3D y `node arte/generar.js` los fotografía en `www/img` y `www/piezas.js` (antes: `npm i --prefix arte three`). `arte/icono.py` hace el icono. No se retocan las imágenes a mano.
 - Cada cambio en `main` compila, firma y publica una versión. El mensaje del commit sale como novedades en la app: escríbelo para quien juega.
 - Gabriel aprobó el 31-12-2026 publicar cada versión sin consultar.
 - Al salir de la app, la primera hora se produce a pleno ritmo y después a la quinta parte. Nada se para ni se pierde.
+- `pruebas/`: `node pruebas/simula.js` juega sola con las reglas y mide el ritmo; las demás abren el juego en un navegador y dejan fotos en `/tmp/villa`. `base.js` tiene una partida avanzada de ejemplo.
+- Al añadir encargos, partidas antiguas que ya los habían acabado siguen por el siguiente.
