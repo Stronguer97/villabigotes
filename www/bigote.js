@@ -9,9 +9,9 @@ const VIDA=[['Aparece una caja vacía y dura poco','A los cuatro minutos ya esta
 const pon=(t,o)=>t.replace(/\{(\w)\}/g,(_,k)=>o[k]);
 /* Escribe el número con lo que hay en el diario de S. Devuelve null si no ha pasado nada */
 function escribe(horas){const S=C.S,d=S.diario||{},L=[];let foto=null;const o={R:nom('reme')};
- for(const k in d.obra||{}){const[id,l]=k.split(':').map(Number),e=C.ed(id);if(!e)continue;foto??=e;const[a,b]=uno(NIVEL[l]||NIVEL[1]);L.push({t:pon(a,{E:C.E(e).n,...o}),p:pon(b,{E:C.E(e).n,...o}),k:3})}
+ for(const k in d.obra||{}){const[id,l]=k.split(':').map(Number),e=C.ed(id);if(!e)continue;foto??=e;const[a,b]=uno(NIVEL[l]||NIVEL[1]);L.push({t:pon(a,{E:Juego.esc(C.nom(e)),...o}),p:pon(b,{E:Juego.esc(C.nom(e)),...o}),k:3})}
  const pr=Object.entries(d.pro||{}).sort((a,b)=>b[1]-a[1]);for(const[r,n]of pr.slice(0,2)){const[a,b]=uno(PRO[r]);L.push({t:pon(a,{N:N(n)}),p:b,k:2})}
- if(!L.length)return null;const vida=[...VIDA].sort(()=>Math.random()-.5);while(L.length<3){const[t,p]=vida.pop();L.push({t,p,k:1})}if(L.filter(x=>x.k===1).length===0){const[t,p]=vida.pop();L[2]={t,p,k:1}}
+ if(!L.length&&!S.eco?.ya)return null;if(S.eco?.ya){const o=D.CARTA[S.eco.c].op[S.eco.op];L.splice(Math.min(1,L.length),0,{t:o[1],p:o[2],k:2})}const vida=[...VIDA].sort(()=>Math.random()-.5);while(L.length<3){const[t,p]=vida.pop();L.push({t,p,k:1})}if(L.filter(x=>x.k===1).length===0){const[t,p]=vida.pop();L[2]={t,p,k:1}}
  foto??=C.S.ed.filter(e=>e.l).sort((a,b)=>b.l-a.l||Math.random()-.5)[0];S.num=(S.num||0)+1;
  return{num:S.num,n:L.slice(0,3),da:d.pro||{},h:horas,img:Mapa.foto(foto)}}
 const RATO=h=>h<1?'Edición de paso':h<5?'Edición de tarde':h<14?'Edición de noche':'Edición de por fin';

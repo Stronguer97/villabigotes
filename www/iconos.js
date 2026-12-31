@@ -3,7 +3,11 @@ window.Iconos=(()=>{
 const{lienzo,sobre}=Gatos,G=(f,w=28,h=28,b='#1a0c34')=>sobre(lienzo(w,h),()=>layer(f,b,w,h));
 // Banda de alcalde: prenda nueva, con el nombre del juego delante
 Gatos.ROPA.ciudad_banda={t:'cue2',n:'Banda de alcalde',f(v,y){if(v==='e'){for(let i=0;i<9;i++)R(28-i*1.4,y+21+i*1.2,3,2,'#e8305a');return}for(let i=0;i<10;i++){const x=v==='d'?18+i:15+i*1.5;R(x,y+21+i*1.2,3,3,'#e8305a');R(x+1,y+22+i*1.2,1,1,'#ffd23f')}}};
+Gatos.ROPA.ciudad_casco={t:'cab',n:'Casco de obra',f(v,y){E(X_,y+1,11,7,'#ffd23f');R(X_-11,y+2,23,3,'#ffd23f');R(X_-1,y-6,3,8,'#fff6c0');R(X_-13,y+4,v==='d'?30:27,2,'#c8701e')}};
+const X_=22;
 const I={
+ carta:()=>G(()=>{R(3,7,22,15,'#fff4e0');P([[3,7],[25,7],[14,17]],'#e0c8a8');for(let i=0;i<10;i++){px(4+i,8+i*.9,'#a08868');px(24-i,8+i*.9,'#a08868')}E(14,17,3,3,'#e8305a')}),
+ perito:()=>G(()=>{R(5,3,18,22,'#c07e4c');R(7,6,14,17,'#fff4e0');R(10,2,8,4,'#a8b0d8');for(const y of[10,14,18]){R(9,y,2,2,'#e8305a');R(13,y,6,1,'#7a5a40')}}),
  pez:()=>Dibujos.simbolo('sardina'),
  lata:()=>G(()=>{E(14,21,10,3.5,'#b81c3c');R(4,9,21,13,'#e8305a');E(14,9,10,3.5,'#c8d0e8');E(14,9,7.5,2.2,'#8f98c0');R(4,13,21,5,'#ffe98a');R(9,14,8,3,'#2f7f9c');R(17,14,2,3,'#2f7f9c');R(6,11,2,11,'#ff8fa8')}),
  mad:()=>G(()=>{for(const[y,x]of[[17,2],[11,5],[5,3]]){R(x,y,21,5,'#c07e4c');R(x,y,21,1,'#e8b078');R(x+6,y+2,9,1,'#8a5232');R(x+18,y,3,5,'#e8c090');R(x+19,y+2,1,1,'#8a5232')}}),

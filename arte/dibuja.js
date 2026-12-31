@@ -1,6 +1,6 @@
 /* Monta en 3D cada pieza de la calle y la fotografía en diagonal. El 3D no viaja en la app: solo las imágenes. */
 import * as THREE from './node_modules/three/build/three.module.js';
-F[' ']='0'.repeat(35);F['Í']='00010001000111000100001000010001110';F.G='01111100001000010111100011000101110';F.J='00111000100001000010000101001001100';F.Z='11111000010001000100010001000011111';
+
 const S=16,ESC=30,D=2,EL=Math.PI/6,YAW=Math.PI/4;
 let seed=5;const semilla=n=>seed=n*7919+13,rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 const cv=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
@@ -29,7 +29,8 @@ export class Pieza{
  charco(x,z,k,rad=60,a=.3){this.halo(x,0,z,k,rad,a,1)}
  casa(p){const{x=0,z=1.3,w,h,d,y=0,muro}=p,fr=mat(w,h,(c,e,W,H)=>{muro(c,W,H);p.fren?.(c,e,W,H)}),la=mat(d,h,(c,e,W,H)=>{muro(c,W,H);p.lado?.(c,e,W,H)}),tr=mat(w,h,(c,e,W,H)=>muro(c,W,H)),te=mat(w,d,(c,e,W,H)=>(p.techo||yeso('#3c3278','#463b88','#332a68'))(c,W,H));
   this.box(w,h,d,x,y,z-d/2,[la,la,te,te,fr,tr]);if(p.borde){const b=liso(p.borde),t=y+h;this.box(w+.2,.2,.2,x,t,z-.05,b);this.box(w+.2,.2,.2,x,t,z-d+.05,b);this.box(.2,.2,d,x-w/2,t,z-d/2,b);this.box(.2,.2,d,x+w/2,t,z-d/2,b)}}
- rotulo(s,k,bg,x,y,z,sz=1){const w=(s.length*6*sz+7)/S,h=(7*sz+6)/S,m=mat(w,h,(c,e,W,H)=>{r(c,0,0,W,H,bg);for(const q of[c,e]){r(q,0,0,W,1,k);r(q,0,H-1,W,1,k);r(q,0,0,1,H,k);r(q,W-1,0,1,H,k)}const o=T;T=c;word(s,4,3,sz,k);T=e;word(s,4,3,sz,k);T=o}),n=liso('#140a30');
+ sitio(k,bg,x,y,z,w,h){this.rot=[x,y,z,w,h,k,bg]}
+ rotulo(s,k,bg,x,y,z,sz=1){const w=(s.length*6*sz+7)/S,h=(7*sz+6)/S;this.sitio(k,bg,x,y,z,w,h);const m=mat(w,h,(c,e,W,H)=>{r(c,0,0,W,H,bg);for(const q of[c,e]){r(q,0,0,W,1,k);r(q,0,H-1,W,1,k);r(q,0,0,1,H,k);r(q,W-1,0,1,H,k)}const o=T;T=c;word(s,4,3,sz,k);T=e;word(s,4,3,sz,k);T=o}),n=liso('#140a30');
   this.box(w,h,.18,x,y,z,[n,n,n,n,m,n]);this.luz(x,y+.1,z+1.1,k,8,4.5);this.halo(x,y+h/2,z,k,40+w*9,.38);return w}
  toldo(x,y,z,w,a,b){const m=mat(w,.8,(c,e,W,H)=>{for(let i=0;i<W;i+=6)r(c,i,0,6,H,(i/6)%2?a:b);r(c,0,H-1,W,1,'#00000050')});this.box(w,.08,.85,x,y,z+.38,m).rotation.x=.42}
  aire(x,y,z){this.box(.8,.5,.6,x,y,z,'#a8b0d8');this.box(.5,.3,.03,x,y+.1,z+.31,'#4a5490')}
@@ -77,7 +78,7 @@ export const PIEZAS={
  casa(p,l,v){
   const K=[['#3f8f96','#4aa0a4','#347c86','#a8f0e8','#2c5a78'],['#c8744c','#d8865c','#a85c3c','#ffd8a8','#6a3c5c'],['#8a5ab8','#9a6ac8','#7448a0','#e8c8ff','#443080']][v],h=[2,3.2,4.5][l-1],w=l===1?2.9:3.3;
   p.casa({w,h,d:l===1?2.6:3,z:.9,muro:v===1?ladrillo(K[0],K[1],K[2]):yeso(K[0],K[1],K[2]),borde:K[3],techo:yeso(K[4],K[4],'#1c1848'),fren:(c,e,W,H)=>{for(let q=0;q<l-1;q++)for(const[i,x]of[[0,5],[1,Math.round(W/2)-5],[2,W-15]]){ven(c,e,x,6+q*20,10,10,(i+q+v)%3!==1,(i+q)%4===2?'#ff9ac0':'#ffc860');if(l>1&&i!==1){r(c,x-2,17+q*20,14,3,'#efe8ff')}}puerta(c,e,Math.round(W/2)-6,H,12,18,['#7a2c50','#2f6f9c','#c8501e'][v]);ven(c,e,5,H-17,9,9,1);r(c,W-13,H-15,7,10,'#d8d0f0');for(let i=0;i<3;i++){r(c,W-12,H-13+i*3,2,1,'#3a2c78');r(c,W-9,H-13+i*3,2,1,'#3a2c78')}},lado:(c,e,W,H)=>{for(let q=0;q<l;q++)for(const x of[7,27])ven(c,e,x,H-17-q*20,10,10,rnd()<.65)}});
-  p.charco(0,1.8,'#ffb458',60,.3);p.luz(0,1.2,1.9,'#ffb458',8,4);p.maceta(-1.35,1.4,.75);
+  p.sitio('#ffe98a','#2a1650',0,1.2,.98,1.8,13/16);p.charco(0,1.8,'#ffb458',60,.3);p.luz(0,1.2,1.9,'#ffb458',8,4);p.maceta(-1.35,1.4,.75);
   if(l>1){p.box(.5,.6,.5,1.1,h,-1.4,'#c06a50');p.box(.05,1,.05,-1.1,h,-1.2,'#c8c0f0');p.box(.7,.05,.05,-1.1,h+.8,-1.2,'#c8c0f0');for(const a of[-1.2,1.2])p.box(.05,.8,.05,a,h,.1,'#c8c0f0');p.box(2.4,.03,.03,0,h+.75,.1,'#efe8ff');for(const[a,k]of[[-.8,'#ff4f8b'],[-.2,'#ffd23f'],[.4,'#4fe3ec'],[.85,'#efe8ff']])p.box(.32,.4,.03,a,h+.35,.1,k)}
   if(l===3){p.box(1.4,.5,1.1,.2,h,-1.1,K[0]);p.aire(-1,h,-.6);p.box(.9,.07,.4,-1.1,2.25,1.1,'#efe8ff');p.box(.9,.07,.4,1.1,2.25,1.1,'#efe8ff')}},
  muelle(p,l){
@@ -153,14 +154,15 @@ const hacer=(n,args=[],giro=0)=>{semilla(n.length*31+(args[0]||0)*7+(args[1]||0)
  // la cámara apunta de modo que el origen caiga en (PX,PY)
  const c=cam(W,H);c.setViewOffset(W,H,W/2-PX,H/2-PY,W,H);c.updateProjectionMatrix();const[o,x,y]=recorta(foto(p,W,H,c));
  const hs=p.halos.map(([a,b,d,k,rad,al,s])=>{const v=new THREE.Vector3(a,b,d).applyMatrix4(p.g.matrixWorld).project(c);return[+((v.x+1)/2*W-PX).toFixed(1),+((1-v.y)/2*H-PY).toFixed(1),k,rad,al,s]});
- return{img:o,x:x/D-PX,y:y/D-PY,halos:hs}};
+ let rot;if(p.rot){const[a,b,d,w,h,k,bg]=p.rot,v=new THREE.Vector3(a-w/2,b+h,d+.1).applyMatrix4(p.g.matrixWorld).project(c);rot=[+((v.x+1)/2*W-PX).toFixed(1),+((1-v.y)/2*H-PY).toFixed(1),w,h,k,bg]}
+ return{img:o,x:x/D-PX,y:y/D-PY,halos:hs,rot}};
 export const LISTA=[];
 for(const g of[0,1]){for(const n of['ayto','bar','rasca','atunes'])for(const l of[1,2,3])LISTA.push([`${n}${l}${g?'g':''}`,n,[l],g]);for(const v of[0,1,2])for(const l of[1,2,3])LISTA.push([`casa${v}${l}${g?'g':''}`,'casa',[l,v],g]);LISTA.push([`obra${g?'g':''}`,'obra',[],g],[`andamio${g?'g':''}`,'andamio',[3],g],[`banco${g?'g':''}`,'banco',[],g],[`valla${g?'g':''}`,'valla',[],g])}
 for(const l of[1,2,3])LISTA.push([`muelle${l}`,'muelle',[l],0]);LISTA.push(['casino','casino',[],1],['farola','farola',[1],0],['farola0','farola',[0],0]);for(const n of['maceta','arbol','cubo','buzon','puesto','fuente','siesta','cartel'])LISTA.push([n,n,[],0]);
 export const pieza=n=>{const[,k,a,g]=LISTA.find(q=>q[0]===n);return hacer(k,a,g)};
 // Hoja con todas las piezas y sus medidas
 export function hojas(ancho=2048){const P=LISTA.map(([n])=>({n,...pieza(n)})).sort((a,b)=>b.img.height-a.img.height),M={},H=[];let c,x=0,y=0,f=0;const nueva=()=>{c=cv(ancho,ancho);H.push({c,alto:0});x=y=f=0};nueva();
- for(const p of P){const w=p.img.width+4,h=p.img.height+4;if(x+w>ancho){x=0;y+=f;f=0}if(y+h>ancho)nueva();c.getContext('2d').drawImage(p.img,x+2,y+2);M[p.n]={h:H.length-1,m:[x+2,y+2,p.img.width,p.img.height],o:[p.x,p.y],luz:p.halos};x+=w;f=Math.max(f,h);H.at(-1).alto=Math.max(H.at(-1).alto,y+h)}
+ for(const p of P){const w=p.img.width+4,h=p.img.height+4;if(x+w>ancho){x=0;y+=f;f=0}if(y+h>ancho)nueva();c.getContext('2d').drawImage(p.img,x+2,y+2);M[p.n]={h:H.length-1,m:[x+2,y+2,p.img.width,p.img.height],o:[p.x,p.y],luz:p.halos,...(p.rot&&{rot:p.rot})};x+=w;f=Math.max(f,h);H.at(-1).alto=Math.max(H.at(-1).alto,y+h)}
  return{M,img:H.map(q=>{const o=cv(ancho,q.alto);o.getContext('2d').drawImage(q.c,0,0);return o.toDataURL('image/webp',.92)})}}
 export function suelo(){semilla(3);const w=1700,h=1250,x0=14,z0=12,c=cam(w,h,x0,0,z0);c.userData={t:[x0,0,z0],q:46};const o=foto(fondo(),w,h,c,0),q=o.getContext('2d'),v=new THREE.Vector3(0,0,0).project(c);
  // los bordes se funden con la noche
