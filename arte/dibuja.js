@@ -164,6 +164,7 @@ export const PIEZAS={
  fuente(p){const a=liso('#fff8f0','#8a88a0');p.cil(1.65,1.75,.4,0,0,0,'#8a7cc8',20);p.cil(1.5,1.5,.06,0,.38,0,a,20);p.cil(.3,.4,1.1,0,.2,0,'#a898e0');p.cil(.85,.5,.25,0,1.2,0,'#a898e0',16);p.cil(.75,.75,.05,0,1.42,0,a,16);p.cil(.12,.16,.5,0,1.4,0,'#a898e0');for(let i=0;i<8;i++){const t=i*Math.PI/4;p.box(.09,1,.09,Math.cos(t)*.85,.42,Math.sin(t)*.85,a)}p.box(.09,.5,.09,0,1.8,0,a);p.halo(0,1.3,0,'#e8e4ff',90,.4);p.charco(0,.8,'#c8c0ff',100,.35)},
  siesta(p){const o=()=>liso('#ffd23f','#5a3a08');p.box(3,.5,2.6,0,0,0,'#5a48a8');p.box(2.6,.3,2.2,0,.5,0,'#7a68c8');const e=(x,y,z,a,b,c)=>{const q=new THREE.Mesh(new THREE.SphereGeometry(1,14,10),o());q.scale.set(a,b,c);q.position.set(x,y,z);q.castShadow=true;p.g.add(q)};e(0,1.25,0,1.15,.6,.85);e(.75,1.35,.45,.55,.5,.5);p.cono(.24,.45,.5,1.7,.45,o());p.cono(.24,.45,1,1.7,.45,o());e(-.7,1,.75,.75,.17,.17);p.rotulo('ZZZ','#ffe98a','#2a1650',0,.06,1.32,1);p.halo(0,1.4,.3,'#ffd23f',90,.4);p.charco(0,1.5,'#ffd060',90,.35)},
  valla(p){const m=mat(1.9,.8,(c,e,W,H)=>{for(let x=0;x<W;x+=5){r(c,x,0,4,H,'#7a5a9c');r(c,x+4,0,1,H,'#2a1c50')}r(c,0,3,W,1,'#4c3870')});p.box(1.95,.85,.1,0,0,0,m)},
+ cajon(p){p.caja(0,0,.8,0,.35);for(const s of[-1,1]){const q=p.box(.34,.04,.8,s*.52,.86,0,'#d8a468');q.rotation.z=s*-.5}p.box(.62,.02,.62,0,.8,0,'#3a2010')},
  cartel(p){for(const x of[-.7,.7])p.box(.1,1.4,.1,x,0,0,'#8a5a3c');p.rotulo('SOLAR','#ffd23f','#5a1030',0,1,.05,1)}
 };
 const E2=(c,e,x,y)=>{for(let j=-6;j<=6;j++)for(let i=-6;i<=6;i++){const q=Math.hypot(i,j);if(q<6.4){r(c,x+i,y+j,1,1,q>5?'#5a48a8':'#fff6d8');if(q<=5)r(e,x+i,y+j,1,1,'#d8c890')}}r(c,x,y-4,1,5,'#120a28');r(c,x,y,4,1,'#120a28');r(e,x,y-4,1,5,'#000');r(e,x,y,4,1,'#000')};
@@ -212,14 +213,20 @@ const hacer=(n,args=[],giro=0)=>{semilla(n.length*31+(args[0]||0)*7+(args[1]||0)
  const c=cam(W,H);c.setViewOffset(W,H,W/2-PX,H/2-PY,W,H);c.updateProjectionMatrix();const[o,x,y]=recorta(foto(p,W,H,c));
  const hs=p.halos.map(([a,b,d,k,rad,al,s])=>{const v=new THREE.Vector3(a,b,d).applyMatrix4(p.g.matrixWorld).project(c);return[+((v.x+1)/2*W-PX).toFixed(1),+((1-v.y)/2*H-PY).toFixed(1),k,rad,al,s]});
  let rot;if(p.rot){const[a,b,d,w,h,k,bg]=p.rot,v=new THREE.Vector3(a-w/2,b+h,d+.1).applyMatrix4(p.g.matrixWorld).project(c);rot=[+((v.x+1)/2*W-PX).toFixed(1),+((1-v.y)/2*H-PY).toFixed(1),w,h,k,bg]}
- return{img:o,x:x/D-PX,y:y/D-PY,halos:hs,rot}};
+ let tej;if(DEC.includes(n)&&args[0]>1)tej=tejado(p,c);
+ return{img:o,x:x/D-PX,y:y/D-PY,halos:hs,rot,tej}};
+/* Un sitio llano del tejado, a la vista de la cámara, donde quepa un gato */
+const DEC=['ayto','bar','rasca','atunes','leche','hilos','cajas','neon','cine','hotel','casa'];
+function tejado(p,c){const r=new THREE.Raycaster(),ab=new THREE.Vector3(0,-1,0),oj=new THREE.Vector3(Math.sin(YAW)*Math.cos(EL),Math.sin(EL),Math.cos(YAW)*Math.cos(EL)),alto=(x,z)=>{r.set(new THREE.Vector3(x,20,z),ab);const h=r.intersectObject(p.g,true)[0];return h?h.point.y:0};let m=null,v=-1e9;
+ for(let x=-1.6;x<=1.4;x+=.2)for(let z=-1.6;z<=1.4;z+=.2){const y=alto(x,z);if(y<1.4)continue;let ok=1;for(const[a,b]of[[.3,0],[-.3,0],[0,.3],[0,-.3]])if(Math.abs(alto(x+a,z+b)-y)>.04){ok=0;break}if(!ok)continue;let tapado=0;for(const h of[.4,.75,1.1]){r.set(new THREE.Vector3(x,y+h,z),oj);if(r.intersectObject(p.g,true).length)tapado++}const q=y-tapado*3+(x+z)*.25;if(q>v){v=q;m=[x,y,z]}}
+ if(!m)return;const w=new THREE.Vector3(...m).project(c);return[+((w.x+1)/2*W-PX).toFixed(1),+((1-w.y)/2*H-PY).toFixed(1)]}
 export const LISTA=[];
 for(const g of[0,1]){for(const n of['ayto','bar','rasca','atunes','leche','hilos','cajas','neon','cine','hotel'])for(const l of[1,2,3])LISTA.push([`${n}${l}${g?'g':''}`,n,[l],g]);for(const v of[0,1,2])for(const l of[1,2,3])LISTA.push([`casa${v}${l}${g?'g':''}`,'casa',[l,v],g]);LISTA.push([`obra${g?'g':''}`,'obra',[],g],[`andamio${g?'g':''}`,'andamio',[3],g],[`banco${g?'g':''}`,'banco',[],g],[`valla${g?'g':''}`,'valla',[],g])}
-for(const l of[1,2,3])LISTA.push([`muelle${l}`,'muelle',[l],0]);for(const l of[0,1,2,3])LISTA.push([`puente${l}`,'puente',[l],0]);LISTA.push(['casino','casino',[],1],['farola','farola',[1],0],['farola0','farola',[0],0]);for(const n of['maceta','arbol','cubo','buzon','puesto','fuente','siesta','cartel','paco','tendal','farolillo'])LISTA.push([n,n,[],0]);
+for(const l of[1,2,3])LISTA.push([`muelle${l}`,'muelle',[l],0]);for(const l of[0,1,2,3])LISTA.push([`puente${l}`,'puente',[l],0]);LISTA.push(['casino','casino',[],1],['farola','farola',[1],0],['farola0','farola',[0],0]);for(const n of['maceta','arbol','cubo','buzon','puesto','fuente','siesta','cartel','paco','tendal','farolillo','cajon'])LISTA.push([n,n,[],0]);
 export const pieza=n=>{const[,k,a,g]=LISTA.find(q=>q[0]===n);return hacer(k,a,g)};
 // Hoja con todas las piezas y sus medidas
 export function hojas(ancho=2048){const P=LISTA.map(([n])=>({n,...pieza(n)})).sort((a,b)=>b.img.height-a.img.height),M={},H=[];let c,x=0,y=0,f=0;const nueva=()=>{c=cv(ancho,ancho);H.push({c,alto:0});x=y=f=0};nueva();
- for(const p of P){const w=p.img.width+4,h=p.img.height+4;if(x+w>ancho){x=0;y+=f;f=0}if(y+h>ancho)nueva();c.getContext('2d').drawImage(p.img,x+2,y+2);M[p.n]={h:H.length-1,m:[x+2,y+2,p.img.width,p.img.height],o:[p.x,p.y],luz:p.halos,...(p.rot&&{rot:p.rot})};x+=w;f=Math.max(f,h);H.at(-1).alto=Math.max(H.at(-1).alto,y+h)}
+ for(const p of P){const w=p.img.width+4,h=p.img.height+4;if(x+w>ancho){x=0;y+=f;f=0}if(y+h>ancho)nueva();c.getContext('2d').drawImage(p.img,x+2,y+2);M[p.n]={h:H.length-1,m:[x+2,y+2,p.img.width,p.img.height],o:[p.x,p.y],luz:p.halos,...(p.rot&&{rot:p.rot}),...(p.tej&&{tej:p.tej})};x+=w;f=Math.max(f,h);H.at(-1).alto=Math.max(H.at(-1).alto,y+h)}
  return{M,img:H.map(q=>{const o=cv(ancho,q.alto);o.getContext('2d').drawImage(q.c,0,0);return o.toDataURL('image/webp',.92)})}}
 export function suelo(){semilla(3);const w=2500,h=1720,x0=14,z0=27,c=cam(w,h,x0,0,z0);c.userData={t:[x0,0,z0],q:62};const o=foto(fondo(),w,h,c,0),q=o.getContext('2d'),v=new THREE.Vector3(0,0,0).project(c);
  // los bordes se funden con la noche
