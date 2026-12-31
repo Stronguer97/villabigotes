@@ -36,5 +36,7 @@ Levantas una ciudad de gatos, edificio a edificio y calle a calle. Del género d
 - Cada cambio en `main` compila, firma y publica una versión. El mensaje del commit sale como novedades en la app: escríbelo para quien juega.
 - Gabriel aprobó el 31-12-2026 publicar cada versión sin consultar.
 - Al salir de la app, la primera hora se produce a pleno ritmo y después a la quinta parte. Nada se para ni se pierde.
+- Las dos calles comparten mapa: la primera acaba en z 11, el canal va de z 12 a 15 y la Otra Orilla empieza en z 16. `CALLES` en `datos.js` dice qué recursos salen arriba en cada una.
+- Los precios y lo que pide un edificio admiten cualquier recurso.
 - `pruebas/`: `node pruebas/simula.js` juega sola con las reglas y mide el ritmo; las demás abren el juego en un navegador y dejan fotos en `/tmp/villa`. `base.js` tiene una partida avanzada de ejemplo.
 - Al añadir encargos, partidas antiguas que ya los habían acabado siguen por el siguiente.

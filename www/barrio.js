@@ -14,7 +14,22 @@ D.CERCA=[
  ['rasca','casa',0,-.15,'El serrucho empieza a las siete. De la tarde.'],
  ['rasca','ayto',.15,0,'El Ayuntamiento estrena mesa cada semana. La anterior se la afilan.'],
  ['ayto','casa',.15,-.1,'Las multas caben por debajo de la puerta.'],
- ['casa','casa',.1,.1,'Se piden sal. Nunca la devuelven.']
+ ['casa','casa',.1,.1,'Se piden sal. Nunca la devuelven.'],
+ ['casa','leche',.15,.1,'El reparto es dejarla en la ventana. Y mirar.'],
+ ['casa','hilos',.1,0,'Los vecinos se llevan los hilos sueltos. Llevan tres jerséis.'],
+ ['cajas','casa',.1,.15,'Cada caja vacía es una habitación más.'],
+ ['casa','neon',-.15,0,'Duermen con antifaz. El antifaz también brilla.'],
+ ['casa','cine',-.1,.2,'Vienen en zapatillas y se quejan del volumen desde casa.'],
+ ['casa','hotel',.1,-.1,'Alquilan el sofá a mitad de precio.'],
+ ['hotel','leche',.25,.1,'Desayuno en la cama. A cualquier hora.'],
+ ['hilos','hotel',.1,.25,'Mantas recién hechas. Los clientes no se van.'],
+ ['cine','neon',.3,.1,'El cartel se ve desde la luna. La luna se ha quejado.'],
+ ['cine','hotel',.15,-.15,'Salen del cine dormidos. Alguno se queda en la butaca.'],
+ ['cajas','neon',.1,.1,'Los tubos llegan enteros. Casi todos.'],
+ ['cajas','hilos',.1,-.1,'Los ovillos se meten en las cajas solos.'],
+ ['hilos','neon',0,-.1,'Alguien ha tejido el cable.'],
+ ['hotel','neon',-.2,.1,'Habitaciones con vistas a un rosa que no se apaga.'],
+ ['cajas','leche',0,.1,'Leche en caja. Nadie creía en ello.']
 ];
 /* Dos vecinos en el mismo edificio */
 D.PAREJA={
@@ -23,6 +38,16 @@ D.PAREJA={
  'carton-levi':[.1,'Levi le ha vendido la misma caja tres veces.'],
  'nami-reme':[-.1,'Una corre. La otra dice que así no se corre.'],
  'carton-nami':[.4,'Ella empuja la caja. Él va dentro.'],
+ 'nami-pelusa':[-.3,'Una lo teje y la otra lo persigue.'],
+ 'fermin-reme':[.35,'Él da la hora y ella le corrige.'],
+ 'lumiere-nobara':[.3,'Se entienden sin mirarse. Con un ojo sobra.'],
+ 'levi-lumiere':[.15,'Él presume y ella toma nota. Para usarla.'],
+ 'levi-nobara':[-.15,'Ella ya se sabe el truco. Él hace otro igual.'],
+ 'carton-pelusa':[.35,'Él pone la caja y ella, el lazo.'],
+ 'fermin-nami':[-.2,'Ella persigue la luz del farol. Él corre.'],
+ 'fermin-nobara':[.25,'Con ella al lado, a él se le pasa el miedo.'],
+ 'lumiere-pelusa':[-.1,'Una deja pelo y la otra lo recoge. Las dos sueltan.'],
+ 'lumiere-reme':[.2,'Compiten en cortesía. Da un poco de miedo.'],
  'carton-reme':[.2,'Discuten por un tornillo. Queda perfecto.']
 };
 const par=(a,b)=>[a,b].sort().join('-');

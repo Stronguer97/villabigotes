@@ -28,7 +28,7 @@
 1. **Preguntas y pantallas.** Hecha.
 2. **Primera versión: una calle.** 6 edificios con 3 niveles y casas repetibles, 3 recursos, 4 vecinos con manías, 15 encargos con diálogos, mirones, *El Bigote*, primeras pistas de Paco, adornos, telefonillos, amanecer y la APK con su botón Actualizar.
 3. **Vida de barrio.** Hecha: edificios que se llevan bien o mal, parejas de vecinos, rótulos propios, Perito Pulgas, buzón de quejas, reloj tramposo, avisos del móvil y copia de seguridad.
-4. **Segunda calle,** con sus edificios, vecinos, recursos e historia.
+4. **Segunda calle.** Hecha: la Otra Orilla, con el puente roto, 6 edificios, 4 recursos, 4 vecinos (Fermín, Nobara, Pelusa y Lumiere), 5 pistas más de Paco, 15 encargos y su propio amanecer.
 5. **La calle viva:** reparto a la vista, tejados, cajas con alguien dentro, un juguete por edificio y más secretos.
 6. **Álbum, fiestas que vuelven y grandes obras absurdas.**
 7. **Entrar en los edificios.**
