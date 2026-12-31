@@ -27,3 +27,13 @@ No se empieza una etapa sin cerrar la anterior.
 ## Ideas
 
 Las nuevas se apuntan aquí.
+
+### De Gabriel (31-12-2026)
+
+Pendientes de ordenar en primera versión, más adelante o descartadas.
+
+- El típico juego de móvil de construir tu ciudad, basado en los mejores del género: muy completo, extenso y con muchas funciones.
+- Edificios de producción y varios recursos.
+- Trabajadores.
+- Las cosas tardan un tiempo en construirse.
+- Menciona como referencia los juegos de pueblo, de ciudad y de parque de atracciones.
