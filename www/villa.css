@@ -20,7 +20,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .mar{background:#1c1244;border:3px solid #5a48a8;box-shadow:0 0 0 3px #080a1c;font:400 23px/30px var(--pix);height:38px;padding:0 8px 2px;display:flex;align-items:center;gap:4px;white-space:nowrap}.mar.big{border-color:#ffd23f}.mar b{font-weight:400;font-variant-numeric:tabular-nums}.mar .ic{width:24px;height:24px}.mar b+span{margin-left:5px}.mar.bum{animation:bum .25s}@keyframes bum{50%{transform:scale(1.07)}}
 .larga .mar{font-size:19px;padding:0 6px 2px}.larga .mar .ic{width:20px;height:20px}
 #barra{position:absolute;left:12px;right:12px;top:calc(62px + var(--st));display:flex;gap:14px;max-width:560px;margin:auto;pointer-events:none!important}#barra>*{pointer-events:auto}
-#enc{flex:1;display:flex;align-items:center;gap:10px;background:#1c1244f0;border:3px solid #5a48a8;box-shadow:0 0 0 3px #080a1c;padding:5px 9px 5px 6px;min-height:58px;text-align:left}#enc b{display:block;font:400 22px/1 var(--pix);color:#ffe98a}#enc small{display:block;font-size:13px;color:#b8a8f0;margin-top:2px}#enc>span{flex:1}#enc em{font:400 23px/1 var(--pix);color:#ffd23f;white-space:nowrap}#enc.hecho{background:#5a1030;border-color:#ffd23f;animation:late .4s steps(2) 3}@keyframes late{50%{filter:brightness(1.4)}}
+#enc{flex:1;display:flex;align-items:center;gap:10px;background:#1c1244f0;border:3px solid #5a48a8;box-shadow:0 0 0 3px #080a1c;padding:6px 9px 8px 6px;min-height:58px;text-align:left}#enc b{display:block;font:400 22px/1 var(--pix);color:#ffe98a}#enc small{display:block;font-size:13px;color:#b8a8f0;margin-top:2px}#enc>span{flex:1}#enc em{font:400 23px/1 var(--pix);color:#ffd23f;white-space:nowrap}#enc.hecho{background:#5a1030;border-color:#ffd23f;animation:late .4s steps(2) 3}@keyframes late{50%{filter:brightness(1.4)}}
 #bAj{min-height:58px}
 #pie{position:absolute;left:16px;right:16px;bottom:calc(18px + var(--sb));display:flex;gap:16px;max-width:560px;margin:auto;transition:transform .2s}#pie #bCon{flex:1.7}#pie>*{flex:1;min-height:62px}#pie>:not(.oro){font-size:23px}#juego.con #pie{transform:translateY(160px);visibility:hidden}
 .punto::after{content:"";position:absolute;right:-6px;top:-8px;width:16px;height:16px;background:#ff3b5c;box-shadow:0 0 0 4px #080a1c}
@@ -70,4 +70,8 @@ dialog{background:#1c1244;color:#efe8ff;border:4px solid #ffd23f;outline:4px sol
 /* Dos calles */
 .mini .mar{font-size:16px;padding:0 5px 2px;gap:2px}.mini .mar .ic{width:17px;height:17px}.mini .mar b+span{margin-left:3px}#hud>#alm{pointer-events:auto}#bIr{position:absolute;right:calc(12px + max(0px,(100vw - 584px)/2));top:calc(134px + var(--st))}#juego.con #bIr{visibility:hidden}
 .alma{display:grid;grid-template-columns:1fr 1fr;gap:12px}.alma .hue{display:flex;gap:10px;align-items:center;font-size:13px;color:#b8a8f0}.alma b{display:block;font:400 25px/1 var(--pix);color:#fff}
-.pistas{flex-wrap:wrap}.pistas>*{flex:1 0 calc(20% - 8px)}.prod{flex-wrap:wrap}.prod>div{min-width:84px}
+.pistas{display:grid;grid-template-columns:repeat(5,1fr)}.prod{flex-wrap:wrap}.prod>div{min-width:84px}
+/* La calle viva */
+.jug{width:calc(100% - 6px);aspect-ratio:3/2;margin:0 3px;image-rendering:pixelated;box-shadow:0 0 0 3px #080a1c,0 0 0 6px #5a48a8;background:#120a34}
+.juega{margin:0 4px;display:flex;justify-content:center;align-items:center;gap:12px}.est{display:inline-block;filter:grayscale(1) brightness(.45);line-height:0}.est.si{filter:none}.nota{display:inline-flex;gap:3px;margin-right:8px;vertical-align:-4px}
+.sub small{font:400 19px/1 var(--pix);color:#8a74e0;margin-left:6px}.jus .hue{display:flex;justify-content:space-between;align-items:center;font:400 21px/1 var(--pix)}

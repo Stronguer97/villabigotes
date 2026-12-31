@@ -6,8 +6,8 @@ let S=null;
 const on=(e,f)=>(oye[e]??=[]).push(f),di=(e,...a)=>(oye[e]||[]).forEach(f=>f(...a));
 const lee=()=>{try{return JSON.parse(localStorage.getItem(CLAVE))}catch{return null}},guarda=()=>{try{localStorage.setItem(CLAVE,JSON.stringify(S))}catch{}};
 const nueva=t=>({v:1,ini:t,gato:null,r:{...Object.fromEntries(Object.keys(D.RES).map(k=>[k,0])),big:60,mad:6},ed:[{id:1,t:'muelle',x:3,z:12,g:0,l:1,t0:t,listo:4}],sig:2,ad:[],man:[0,1],vec:{levi:{en:0}},enc:0,dicho:false,manias:{},pista:null,pistas:0,proxPista:0,
- est:{rec:{},pata:0,ronda:0,timbre:0,casas:0,sueltos:0},suelto:null,parte:[],diario:{},visto:t,alba:0,aj:{son:1,mus:.4,vib:1},version:0,parejas:{},per:{aqui:0,t:0},carta:null,cartas:[],cartaDia:0,eco:null,regalo:{}});
-function carga(t){const q=lee();S=nueva(t);if(q&&q.v===1){const b=S;S={...b,...q,r:{...b.r,...q.r},est:{...b.est,...q.est},aj:{...b.aj,...q.aj}}}if(S.suelto&&S.enc<D.ENC.length){S.suelto=null;S.dicho=false}abrePuente(t);api.S=S;return!!q}
+ est:{rec:{},pata:0,ronda:0,timbre:0,casas:0,sueltos:0},suelto:null,parte:[],diario:{},visto:t,alba:0,aj:{son:1,mus:.4,vib:1},version:0,parejas:{},per:{aqui:0,t:0},carta:null,cartas:[],cartaDia:0,eco:null,regalo:{},tej:{},inq:{},sec:{},jug:{},cajas:[],cajaT:0});
+function carga(t){const q=lee();S=nueva(t);if(q&&q.v===1){const b=S;S={...b,...q,r:{...b.r,...q.r},est:{...b.est,...q.est},aj:{...b.aj,...q.aj}}}if(S.suelto&&S.enc<D.ENC.length){S.suelto=null;S.dicho=false}abrePuente(t);if(S.gato&&!actual()&&!S.suelto)otroSuelto();api.S=S;return!!q}
 /* Al amanecer la primera calle aparece el puente roto, y con él la segunda */
 function abrePuente(t){if(S.alba&&!de('puente'))S.ed.push({id:S.sig++,t:'puente',x:6,z:13,g:0,l:0,t0:t,listo:0});if(lv('puente'))for(const i of[4,5])if(!S.man.includes(i))S.man.push(i)}
 const ed=id=>S.ed.find(e=>e.id===id),de=t=>S.ed.find(e=>e.t===t),lv=t=>de(t)?.l||0,E=e=>D.EDIF[e.t];
@@ -32,7 +32,7 @@ function acaba(e,t){delete e.obra;e.l++;e.t0=t;e.dentro=0;e.listo??=0;if(e.t==='
 function ausencia(t){const x=t-S.visto-D.H*1000;if(x>0)for(const e of S.ed)e.t0+=x*.8}
 function tic(t){for(const e of[...S.ed]){if(e.obra)avanza(e,t);produce(e,t)}
  if(S.proxPista&&actual()?.g.k==='pista'&&S.dicho)S.proxPista=Math.min(S.proxPista,t);if(!S.pista&&S.pistas<(lv('puente')?10:5)&&de('bar')?.l&&S.proxPista&&t>=S.proxPista)di('pista');
- api.barrioTic(t);S.visto=t}
+ api.barrioTic(t);api.cajasTic(t);S.visto=t}
 // Precio del siguiente nivel, o de uno nuevo
 const casas=()=>S.ed.filter(e=>e.t==='casa').length;
 function precio(t,l=0){const q=D.EDIF[t],c=[...q.c[l]];let s=q.t[l];if(t==='casa'&&!l){const n=casas();c[0]=Math.round(c[0]*1.55**n/10)*10;c[1]=Math.round(c[1]*1.3**n);s=Math.min(D.H,s*[1,5,15,30][Math.min(3,n)])}return{big:c[0],mad:c[1],lata:c[2],...c[3],t:s}}
@@ -74,5 +74,5 @@ function entrega(){const s=S.suelto;if(!s||S.r[s.r]<s.n)return null;S.r[s.r]-=s.
 const dicho=()=>{S.dicho=true;guarda();encargo()};
 function encuentra(ahora){const p=D.PISTA[S.pistas];S.pista=null;S.pistas++;S.proxPista=ahora+[0,1,3,8,20,2,4,8,16,24][Math.min(9,S.pistas)]*D.H*1000;apunta('paco',S.pistas);guarda();encargo();return p}
 const timbre=()=>{S.est.timbre++;guarda();encargo()};
-const api={barrio:()=>0,parejas:()=>[],barrioTic(){},S,on,di,D,carga,guarda,nueva,ed,de,lv,E,enEd,plazas,ritmo,encanto,extra,luz,cuadrillas,obras,quedaObra,ausencia,tic,precio,puede,falta,porque,libre,lado,abierta,construye,mejora,pata,recoge,manda,adorna,quita,mueve,abre,encargo,actual,avance,hecho,cobraEnc,entrega,dicho,encuentra,timbre,mania,casas,nom,luzDe,zona,calleDe,VALE,CLAVE};
+const api={barrio:()=>0,parejas:()=>[],barrioTic(){},cajasTic(){},S,on,di,D,carga,guarda,nueva,ed,de,lv,E,enEd,plazas,ritmo,encanto,extra,luz,cuadrillas,obras,quedaObra,ausencia,tic,precio,puede,falta,porque,libre,lado,abierta,construye,mejora,pata,recoge,manda,adorna,quita,mueve,abre,encargo,actual,avance,hecho,cobraEnc,entrega,dicho,encuentra,timbre,mania,casas,nom,luzDe,zona,calleDe,VALE,CLAVE};
 return api})();
