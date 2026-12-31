@@ -242,7 +242,7 @@ const hacer=(n,args=[],giro=0)=>{semilla(n.length*31+(args[0]||0)*7+(args[1]||0)
  let tej;if(DEC.includes(n)&&args[0]>1)tej=tejado(p,c);
  return{img:o,x:x/D-PX,y:y/D-PY,halos:hs,rot,tej,via}};
 /* Un sitio llano del tejado, a la vista de la cámara, donde quepa un gato */
-const DEC=['ayto','bar','rasca','atunes','leche','hilos','cajas','neon','cine','hotel','casa'];
+const DEC=['ayto','bar','rasca','atunes','leche','hilos','cajas','neon','cine','hotel','casa','tienda'];
 function tejado(p,c){const r=new THREE.Raycaster(),ab=new THREE.Vector3(0,-1,0),oj=new THREE.Vector3(Math.sin(YAW)*Math.cos(EL),Math.sin(EL),Math.cos(YAW)*Math.cos(EL)),alto=(x,z)=>{r.set(new THREE.Vector3(x,20,z),ab);const h=r.intersectObject(p.g,true)[0];return h?h.point.y:0};let m=null,v=-1e9;
  for(let x=-1.6;x<=1.4;x+=.2)for(let z=-1.6;z<=1.4;z+=.2){const y=alto(x,z);if(y<1.4)continue;let ok=1;for(const[a,b]of[[.3,0],[-.3,0],[0,.3],[0,-.3]])if(Math.abs(alto(x+a,z+b)-y)>.04){ok=0;break}if(!ok)continue;let tapado=0;for(const h of[.4,.75,1.1]){r.set(new THREE.Vector3(x,y+h,z),oj);if(r.intersectObject(p.g,true).length)tapado++}const q=y-tapado*3+(x+z)*.25;if(q>v){v=q;m=[x,y,z]}}
  if(!m)return;const w=new THREE.Vector3(...m).project(c);return[+((w.x+1)/2*W-PX).toFixed(1),+((1-w.y)/2*H-PY).toFixed(1)]}

@@ -33,11 +33,11 @@
 6. **Fiestas y grandes obras.** Hecha: 7 fiestas de jueves a domingo que se van turnando, con adorno y prenda propios (la de fin de año, del 27 de diciembre al 6 de enero), y 4 grandes obras de 3 fases que mejoran toda la ciudad.
 7. **Entrar en los edificios.** Hecha: 12 habitaciones que cambian con cada nivel, con los vecinos en su puesto, clientes, objetos que se tocan y unos ojos que espían.
 8. **Parque de atracciones.** Hecha: La Voltereta, una isla con 9 atracciones a las que subirse, entradas y algodón de azúcar, 2 vecinos (Tornillo y Madame Ayer), 5 pistas más de Paco, 15 encargos y fuegos artificiales al final.
-9. **Dibujar tus propias calles.**
+9. **Dibujar tus propias calles.** Hecha: una isla en blanco que enseña Cartón a mitad de la segunda calle. Se pinta con el dedo (adoquín, tablones, tierra y agua), se construyen casas y 4 tiendas junto a tu calle, se mudan edificios de la ciudad, se pone nombre al barrio y a las calles, y hay 12 planos que cumplir con una estatua del alcalde al final.
 
 ## Más adelante
 
-- Dibujar tus propias calles.
+Todo lo apuntado hasta el 31-12-2026 está hecho. Lo siguiente sale de lo que cuente Gabriel al jugar.
 
 ## Descartado
 
