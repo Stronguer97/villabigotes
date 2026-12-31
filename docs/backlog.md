@@ -31,28 +31,14 @@
 4. **Segunda calle.** Hecha: la Otra Orilla, con el puente roto, 6 edificios, 4 recursos, 4 vecinos (Fermín, Nobara, Pelusa y Lumiere), 5 pistas más de Paco, 15 encargos y su propio amanecer.
 5. **La calle viva.** Hecha: carretillas de reparto, 8 gatos de tejado, 12 inquilinos de cajas, un juguete por edificio, 10 secretos y el álbum.
 6. **Fiestas y grandes obras.** Hecha: 7 fiestas de jueves a domingo que se van turnando, con adorno y prenda propios (la de fin de año, del 27 de diciembre al 6 de enero), y 4 grandes obras de 3 fases que mejoran toda la ciudad.
-7. **Entrar en los edificios.**
+7. **Entrar en los edificios.** Hecha: 12 habitaciones que cambian con cada nivel, con los vecinos en su puesto, clientes, objetos que se tocan y unos ojos que espían.
 8. **Parque de atracciones,** como barrio propio.
 9. **Dibujar tus propias calles.**
 
 ## Más adelante
 
-**Después**
-
-- Reparto a la vista: el pescado va en carretilla del muelle a la fábrica y de allí al bar.
-- Vida en los tejados.
-- Cajas por la calle con alguien dentro.
-- Un juguete de cinco segundos en cada edificio, nunca obligatorio.
-- Álbum de la ciudad.
-- Fiestas que vuelven: nada es "ahora o nunca".
-- Grandes obras absurdas.
-- Más secretos sin anunciar.
-
-**A lo grande**
-
 - Parque de atracciones como barrio propio.
 - Dibujar tus propias calles.
-- Entrar en los edificios y ver a los vecinos trabajar.
 
 ## Descartado
 

@@ -6,7 +6,7 @@ let S=null;
 const on=(e,f)=>(oye[e]??=[]).push(f),di=(e,...a)=>(oye[e]||[]).forEach(f=>f(...a));
 const lee=()=>{try{return JSON.parse(localStorage.getItem(CLAVE))}catch{return null}},guarda=()=>{try{localStorage.setItem(CLAVE,JSON.stringify(S))}catch{}};
 const nueva=t=>({v:1,ini:t,gato:null,r:{...Object.fromEntries(Object.keys(D.RES).map(k=>[k,0])),big:60,mad:6},ed:[{id:1,t:'muelle',x:3,z:12,g:0,l:1,t0:t,listo:4}],sig:2,ad:[],man:[0,1],vec:{levi:{en:0}},enc:0,dicho:false,manias:{},pista:null,pistas:0,proxPista:0,
- est:{rec:{},pata:0,ronda:0,timbre:0,casas:0,sueltos:0},suelto:null,parte:[],diario:{},visto:t,alba:0,aj:{son:1,mus:.4,vib:1},version:0,parejas:{},per:{aqui:0,t:0},carta:null,cartas:[],cartaDia:0,eco:null,regalo:{},tej:{},inq:{},sec:{},jug:{},cajas:[],cajaT:0,fi:{},ropa:{},gr:{}});
+ est:{rec:{},pata:0,ronda:0,timbre:0,casas:0,sueltos:0},suelto:null,parte:[],diario:{},visto:t,alba:0,aj:{son:1,mus:.4,vib:1},version:0,parejas:{},per:{aqui:0,t:0},carta:null,cartas:[],cartaDia:0,eco:null,regalo:{},tej:{},inq:{},sec:{},jug:{},cajas:[],cajaT:0,fi:{},ropa:{},gr:{},ojos:{}});
 function carga(t){const q=lee();S=nueva(t);if(q&&q.v===1){const b=S;S={...b,...q,r:{...b.r,...q.r},est:{...b.est,...q.est},aj:{...b.aj,...q.aj}}}if(S.suelto&&S.enc<D.ENC.length){S.suelto=null;S.dicho=false}abrePuente(t);if(S.gato&&!actual()&&!S.suelto)otroSuelto();api.S=S;return!!q}
 /* Al amanecer la primera calle aparece el puente roto, y con él la segunda */
 function abrePuente(t){if(S.alba&&!de('puente'))S.ed.push({id:S.sig++,t:'puente',x:6,z:13,g:0,l:0,t0:t,listo:0});if(lv('puente'))for(const i of[4,5])if(!S.man.includes(i))S.man.push(i)}
