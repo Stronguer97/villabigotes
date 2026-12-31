@@ -57,7 +57,7 @@ function pieza(n,x,z,o={}){const p=PIEZAS.p[n],[X,Y]=iso(x,z),nodo=new PIXI.Cont
  return{n,x,z,nodo,s,luces,X,Y,p,bote:9,quita(){nodo.destroy({children:true});luces.forEach(l=>l.destroy())}}}
 /* Rótulo propio: se pinta sobre el cartel de la pieza, siguiendo su inclinación */
 function rotulo(nodo,[x,y,w,h,k,bg],tx,g){const W=Math.round(w*16),H=Math.round(h*16),z=H>=20&&tx.length*12+7<=W?2:1,q=Math.max(W,tx.length*6*z+7),c=document.createElement('canvas');c.width=q;c.height=H;const o=T;T=c.getContext('2d');R(0,0,q,H,bg);R(0,0,q,1,k);R(0,H-1,q,1,k);R(0,0,1,H,k);R(q-1,0,1,H,k);word(tx,Math.round((q-tx.length*6*z+z)/2),Math.round((H-7*z)/2),z,k);T=o;
- const tex=PIXI.Texture.from(c,true);tex.source.scaleMode='nearest';const s=new PIXI.Sprite(tex),e=Math.min(1,(w<1.7?2.3:3.75)*16/q),u=e/16,D_=q/16*e,m0=(w-D_)/2,dy=g?-10.607:10.607;s.setFromMatrix(new PIXI.Matrix(21.213*u,dy*u,0,25.98/16,x+m0*21.213,y+m0*dy));nodo.addChild(s)}
+ const tex=PIXI.Texture.from(c,true);tex.source.scaleMode=w<1.7?'linear':'nearest';const s=new PIXI.Sprite(tex),e=Math.min(1,(w<1.7?3:w>4?5:3.75)*16/q),u=e/16,D_=q/16*e,m0=(w-D_)/2,dy=g?-10.607:10.607;s.setFromMatrix(new PIXI.Matrix(21.213*u,dy*u,0,25.98/16,x+m0*21.213,y+m0*dy));nodo.addChild(s)}
 const nombre=e=>{const g=e.g?'g':'';if(D.EDIF[e.t]?.suelta)return e.t+e.l;if(!e.l)return'obra'+g;if(e.t==='muelle')return'muelle'+e.l;return(D.EDIF[e.t].varias?`${e.t}${e.v||0}${e.l}`:e.t+e.l)+(D.EDIF[e.t].recta?'':g)};
 const centro=o=>{const n=C.lado(o)/2;return[o.x+n,o.z+n]};
 // Pone o cambia el dibujo de un edificio o adorno según su estado
